@@ -1462,5 +1462,15 @@ window.I18N_EN = {
 "Замало обертів: нижче (−)": "Engine speed too low: shift down (−)",
 "Лампа загорілася під час роботи двигуна — це здебільшого не сам акумулятор, а відсутня зарядка. У власника цього авто заклинив підшипник помпи, і злетів ремінь.": "If the lamp comes on while the engine is running, the battery itself is usually not the problem: it is not being charged. On this owner's car the water pump bearing seized and the belt came off.",
 "З досвіду:": "From experience:",
-"З досвіду власника: підшипник помпи заклинив, ремінь злетів, і при працюючому двигуні загорілася лампа акумулятора. Загальна порада: гул помпи, люфт чи сліди антифризу біля неї — привід не відкладати заміну.": "From the owner's experience: the water pump bearing seized, the belt came off and the battery lamp came on with the engine running. General advice: a humming pump, play in it or traces of coolant around it are reasons not to put off the replacement."
+"З досвіду власника: підшипник помпи заклинив, ремінь злетів, і при працюючому двигуні загорілася лампа акумулятора. Загальна порада: гул помпи, люфт чи сліди антифризу біля неї — привід не відкладати заміну.": "From the owner's experience: the water pump bearing seized, the belt came off and the battery lamp came on with the engine running. General advice: a humming pump, play in it or traces of coolant around it are reasons not to put off the replacement.",
+"🔩 Запчастини": "🔩 Parts",
+"Знайти в магазинах": "Find in shops",
+"Не вдалося завантажити 3D-бібліотеку, а перелік береться з її робіт. Потрібен інтернет.": "The 3D library could not be loaded, and the list is taken from its jobs. An internet connection is needed.",
+"Як замінити": "How to replace",
+"Нічого не знайдено. Тут лише деталі з робіт цього сайту.": "Nothing found. Only parts used in the jobs on this site are listed here.",
+"Запчастини для робіт": "Parts for the jobs",
+"Номери підібрано для одного авто: NLP121, 1ND-TV, MMT, ліве кермо, 2011 рік. Перед замовленням звірте номер за своїм VIN.": "The numbers are chosen for one car: NLP121, 1ND-TV, MMT, left-hand drive, 2011. Check the number against your own VIN before ordering.",
+"Кнопка відкриває пошук магазину за номером. Ціну, наявність і виробника дивіться там. Магазини українські; сайт з ними не пов'язаний. Для avtopro.ua пошук іде через Google.": "A button opens a shop search by part number. See the price, availability and maker there. The shops are Ukrainian; this site is not connected with them. The avtopro.ua search goes through Google.",
+"Номер, назва деталі або робота": "Number, part name or job",
+"Повний ремонтний мануал і електросхеми Toyota надає офіційно, за підпискою:": "The full repair manual and wiring diagrams are available officially from Toyota, by subscription:"
 };

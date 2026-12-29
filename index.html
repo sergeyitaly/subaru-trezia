@@ -69,6 +69,13 @@ nav{width:100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-rig
 #v3d .svc,#v3d.to .svc{top:6px;right:6px;width:44%;max-height:calc(100% - 12px);padding:8px 12px}#v3d.svc-on .tol{display:none}#v3d.svc-on .drv{left:8px;bottom:8px;transform:none;width:calc(56% - 28px);padding:6px 12px}.drv .g b{font-size:24px}
 .sv-n{position:sticky;bottom:-8px;margin:8px -12px -8px;padding:6px 12px 8px;background:rgba(16,19,26,.9)}.sv-n button:first-child{background:#2a303b}.sv-n button:disabled{opacity:1;color:#8f98a8}.sv-h button{padding:6px 10px;margin:-6px -6px -6px 0}
 #play,#play svg{width:46px;height:46px}#v3d.to.svc-on #play,#v3d.to.playing #play{left:34px;top:8px}.tip{display:none}.hud{bottom:8px}.hud button{padding:7px 11px;font-size:13px}}
+#buy{overflow:auto;background:var(--bg);color:var(--fg);font-size:15px;line-height:1.45}.bw{max-width:980px;margin:0 auto;padding:18px 16px 50px}.bw h1{font-size:24px;margin:0 0 6px}.bw a{color:#1259b8}.bw .mut{color:var(--mut);font-size:14px;margin:6px 0}
+.bw input{width:100%;font:inherit;font-size:17px;padding:11px 14px;margin:10px 0 4px;border:2px solid var(--line);border-radius:12px;background:var(--panel);color:var(--fg)}
+.bg{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin:14px 0}.bg h2{font-size:17px;margin:0;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.bg button{border:1px solid var(--line);background:var(--tab);color:var(--fg);font:inherit;font-size:13px;padding:5px 11px;border-radius:999px;cursor:pointer;white-space:nowrap}
+.br{display:grid;grid-template-columns:142px minmax(0,1fr) 36px auto;gap:4px 12px;align-items:center;border-top:1px solid var(--line);padding:9px 0;margin-top:9px}.br+.br{margin-top:0}.br b{font-variant-numeric:tabular-nums}.br .sh{display:flex;gap:6px;flex-wrap:wrap}
+.br .sh a{text-decoration:none;border:1px solid var(--line);background:var(--tab);border-radius:9px;padding:5px 10px;font-size:14px;white-space:nowrap}.br .sh a:hover{border-color:#1259b8}
+@media (prefers-color-scheme:dark){.bw a{color:#8ec5ff}}@media (max-width:760px){.br{grid-template-columns:minmax(0,1fr) auto}.br .nm{grid-column:1/-1;order:2}.br .sh{grid-column:1/-1;order:3}.br .sh a{padding:8px 13px}.bw{padding:14px 12px 40px}}
 .gh{flex:none;align-self:center;display:inline-flex;padding:6px 8px;border-radius:50%;color:inherit;opacity:.7}.gh:hover,.gh:focus-visible{opacity:1}
 #lang{margin-left:auto;flex:none;border:1px solid var(--line);background:var(--tab);color:var(--fg);padding:5px 11px;border-radius:999px;font:600 13px/1.3 inherit;font-family:inherit;cursor:pointer}
 @media (max-width:1440px){header:has(nav button:nth-of-type(6)) .brand small{display:none}}      /* local copy: 8 tabs */
@@ -83,6 +90,7 @@ nav{width:100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-rig
     <button role="tab" aria-selected="false" data-tab="v3d" data-mode="to">🛠 ТО</button>
     <button role="tab" aria-selected="false" data-tab="v3d" data-mode="tour">🪑 Салон і керування</button>
     <button role="tab" aria-selected="false" data-tab="diag" data-src="Diagnostics/index.html">🩺 Діагностика</button>
+    <button role="tab" aria-selected="false" data-tab="buy">🔩 Запчастини</button>
     <button role="tab" aria-selected="false" data-tab="epc" data-src="EPC/index.html">🔧 Каталог деталей</button>
     <button role="tab" aria-selected="false" data-tab="list" data-src="EPC/list.html">🧾 Список замовлення</button>
     <button role="tab" aria-selected="false" data-tab="rm" data-src="RM16U6/index.html">📘 Ремонтний мануал</button>
@@ -111,6 +119,7 @@ nav{width:100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-rig
     <div id="drv" class="drv" aria-live="off"></div>
     <div class="err" id="err">Не вдалося завантажити 3D-бібліотеку (потрібен інтернет). Інші вкладки працюють.</div>
   </section>
+  <section id="buy"><p class="bw">Не вдалося завантажити 3D-бібліотеку, а перелік береться з її робіт. Потрібен інтернет.</p></section>
   <section id="diag"><iframe title="Діагностика"></iframe></section>
   <section id="epc"><iframe title="Каталог деталей"></iframe></section>
   <section id="list"><iframe title="Список замовлення"></iframe></section>
@@ -2491,7 +2500,7 @@ for(const m of [...airMats, ...CAB.cabinMats]) m.userData.c0 = m.color.clone();
 for(const k of KEYS) svc.cur[k] = svc.tgt[k] = 0;
 const panel = document.getElementById('svc'), lab = document.getElementById('labels');
 const hasTab = t => !!document.querySelector(`nav button[data-tab="${t}"]`);      // the public copy has no catalogue and manual tabs
-function partRow(p){ return `<tr><td><b>${p.num}</b></td><td>${tr(p.name)}</td><td>×${p.qty}</td>${hasTab('epc') ? `<td><a href="#" data-c="${p.code}" data-r="${p.ref}">${tr('каталог ↗')}</a></td>` : ''}</tr>`; }
+function partRow(p){ return `<tr><td><a href="#" data-buy="${p.num}" title="${tr('Знайти в магазинах')}"><b>${p.num}</b></a></td><td>${tr(p.name)}</td><td>×${p.qty}</td>${hasTab('epc') ? `<td><a href="#" data-c="${p.code}" data-r="${p.ref}">${tr('каталог ↗')}</a></td>` : ''}</tr>`; }
 function showStep(i){
   svc.i = clamp(i, 0, svc.steps.length - 1); const s = svc.steps[svc.i]; if(!svc.tour) doorTarget = s.doors ? 1 : 0; svc.px = s.p ? s.p[0] : 0.3;
   for(const k of KEYS) svc.tgt[k] = (s.st && s.st[k]) || 0;
@@ -2505,6 +2514,7 @@ function showStep(i){
   panel.querySelector('#svX').onclick = () => { playSet(false); svcExit(); };
   panel.querySelector('#svP').onclick = () => showStep(svc.i - 1);
   panel.querySelector('#svN').onclick = () => (svc.i < svc.steps.length - 1 ? showStep(svc.i + 1) : play.on ? playJob(play.idx + 1) : svcExit());
+  panel.querySelectorAll('a[data-buy]').forEach(a => a.onclick = ev => { ev.preventDefault(); buyOpen(a.dataset.buy); });
   panel.querySelectorAll('a[data-c]').forEach(a => a.onclick = ev => { ev.preventDefault(); openCatalog(a.dataset.c, a.dataset.r); });
   // labels
   lab.innerHTML = ''; svc.labels = (s.labels || []).map(([n, t]) => { const d = document.createElement('div'); d.className = 'lbl'; d.textContent = tr(t); lab.appendChild(d); return {obj: BAY[n], el: d}; });
@@ -2821,9 +2831,29 @@ tol.onclick = ev => { const b = ev.target.closest('button'); if(!b) return; cons
 addEventListener('v3dmode', ev => { if(ev.detail !== play.mode){ stopDemo(); playSet(false); Object.assign(play, {mode: ev.detail, idx: 0, key: null, i3: -1, t: 0, hold: false}); }
   const m = ev.detail, list = m === 'tour' ? TSCN : m === 'to' ? SCN : null; if(!list){ if(svc.on) svcExit(); } else { if(svc.on && tolList !== list) svcExit(); if(tolList !== list) tolRender(list); if(!svc.on){ stopDemo(); reset(); ui(st, IDLE_TXT); } } markJob(); });
 
+// "Запчастини": every part named in the jobs, one group per job, with a search in the shops by its number
+const BUY = SCN.map(j => { const m = new Map(); for(const s of j.steps) for(const p of s.parts || []){ const x = m.get(p.num); if(x) x.qty = Math.max(x.qty, p.qty); else m.set(p.num, {...p}); } return {j, parts: [...m.values()]}; }).filter(g => g.parts.length);
+const SHOPS = [['prom.ua', n => 'https://prom.ua/ua/search?search_term=' + n], ['dok.ua', n => 'https://dok.ua/result2/query?q=' + n.replace(/-/g, '')], ['avtopro.ua', n => 'https://www.google.com/search?q=site%3Aavtopro.ua+' + n]];
+const buyEl = document.getElementById('buy'); let buyQ = '';
+function buyRows(){
+  const q = buyQ.trim().toLowerCase(), qn = q.replace(/[\s-]/g, ''), shops = I18N.lang === 'en' ? [...SHOPS, ['Google', n => 'https://www.google.com/search?q=%22' + n + '%22']] : SHOPS;
+  const out = BUY.map(g => ({g, L: !q || tr(g.j.n).toLowerCase().includes(q) ? g.parts : g.parts.filter(p => p.num.replace(/-/g, '').toLowerCase().includes(qn) || tr(p.name).toLowerCase().includes(q))})).filter(x => x.L.length);
+  buyEl.querySelector('#buyL').innerHTML = out.map(({g, L}) => `<div class="bg"><h2><span>${g.j.ic} ${tr(g.j.n)}</span><button type="button" data-job="${SCN.indexOf(g.j)}">${tr('Як замінити')} ▶</button></h2>${L.map(p => `<div class="br"><b>${p.num}</b><span class="nm">${tr(p.name)}</span><span>×${p.qty}</span><span class="sh">${shops.map(([n, u]) => `<a href="${u(p.num)}" target="_blank" rel="noopener noreferrer">${n}</a>`).join('')}</span></div>`).join('')}</div>`).join('') || `<p>${tr('Нічого не знайдено. Тут лише деталі з робіт цього сайту.')}</p>`;
+}
+function buyRender(){
+  buyEl.innerHTML = `<div class="bw"><h1>${tr('Запчастини для робіт')}</h1><p class="mut">${tr('Номери підібрано для одного авто: NLP121, 1ND-TV, MMT, ліве кермо, 2011 рік. Перед замовленням звірте номер за своїм VIN.')}</p><p class="mut">${tr('Кнопка відкриває пошук магазину за номером. Ціну, наявність і виробника дивіться там. Магазини українські; сайт з ними не пов\'язаний. Для avtopro.ua пошук іде через Google.')}</p>
+    <input id="buyQ" type="search" autocomplete="off" placeholder="${tr('Номер, назва деталі або робота')}" aria-label="${tr('Номер, назва деталі або робота')}"><div id="buyL" aria-live="polite"></div>
+    <p class="mut">📘 ${tr('Повний ремонтний мануал і електросхеми Toyota надає офіційно, за підпискою:')} <a href="https://www.toyota-tech.eu/" target="_blank" rel="noopener noreferrer">toyota-tech.eu</a></p></div>`;
+  const i = buyEl.querySelector('#buyQ'); i.value = buyQ; i.oninput = () => { buyQ = i.value; buyRows(); }; buyRows();
+}
+function buyOpen(num){ playSet(false); buyQ = num; buyRender(); document.querySelector('nav button[data-tab="buy"]').click(); buyEl.scrollTop = 0; }
+buyEl.addEventListener('click', e => { const b = e.target.closest('[data-job]'); if(b) openJob('to', +b.dataset.job); });
+addEventListener('langchange3d', buyRender); buyRender();
+function openJob(mode, i){ const list = mode === 'to' ? SCN : TSCN; document.querySelector(`nav button[data-mode="${mode}"]`).click(); playSet(false); if(svc.on) svcExit(); svcStart(list[i].steps, list[i].title); play.idx = i; markJob(); tol.querySelectorAll('button')[i].scrollIntoView({block: 'nearest'}); }
+
 // links from the "Діагностика" page: open a job, a tour, a manual page, the owner's manual or the catalogue in its own tab
 addEventListener('message', ev => { const d = ev.data, q = s => document.querySelector(s); if(ev.source !== q('#diag iframe').contentWindow || !d || !d.garage) return;
-  if(d.garage === 'to' || d.garage === 'tour'){ const list = d.garage === 'to' ? SCN : TSCN, i = list.findIndex(x => x.n === d.v); if(i < 0) return; q(`nav button[data-mode="${d.garage}"]`).click(); playSet(false); if(svc.on) svcExit(); svcStart(list[i].steps, list[i].title); play.idx = i; markJob(); tol.querySelectorAll('button')[i].scrollIntoView({block: 'nearest'}); return; }
+  if(d.garage === 'to' || d.garage === 'tour'){ const list = d.garage === 'to' ? SCN : TSCN, i = list.findIndex(x => x.n === d.v); if(i >= 0) openJob(d.garage, i); return; }
   const tab = {rm: 'rm', om: 'om', cat: 'epc'}[d.garage]; if(!tab || !hasTab(tab) || !/^(RM16U6|OwnersManual|EPC)\/[^:]*$/.test(d.v) || d.v.includes('..')) return;
   const f = q('#' + tab + ' iframe'); q(`nav button[data-tab="${tab}"]`).click(); f.src = 'about:blank'; setTimeout(() => { f.src = d.v; }, 60); });
 

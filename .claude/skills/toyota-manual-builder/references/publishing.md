@@ -31,4 +31,6 @@ Optional: a small icon link to the repository as the last item inside `<nav>` of
 
 To update: change the sources, run the same steps, commit, push. Never edit `docs/` by hand.
 
+The public copy has no catalogue and no order list, so give readers another way to buy: a "Parts" tab built in `index.html` from the `parts` of every job (number, name, quantity, job), each with shop search links by number, plus a link to the official paid manual (toyota-tech.eu in Europe). No prices, drawings or stock data: the shop shows them.
+
 Tell the user which tabs are absent online and why. Links to them are plain text there; part and page numbers stay.
