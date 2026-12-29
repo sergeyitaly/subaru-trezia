@@ -2833,7 +2833,7 @@ addEventListener('v3dmode', ev => { if(ev.detail !== play.mode){ stopDemo(); pla
 
 // "Запчастини": every part named in the jobs, one group per job, with a search in the shops by its number
 const BUY = SCN.map(j => { const m = new Map(); for(const s of j.steps) for(const p of s.parts || []){ const x = m.get(p.num); if(x) x.qty = Math.max(x.qty, p.qty); else m.set(p.num, {...p}); } return {j, parts: [...m.values()]}; }).filter(g => g.parts.length);
-const SHOPS = [['prom.ua', n => 'https://prom.ua/ua/search?search_term=' + n], ['dok.ua', n => 'https://dok.ua/result2/query?q=' + n.replace(/-/g, '')], ['avtopro.ua', n => 'https://www.google.com/search?q=site%3Aavtopro.ua+' + n]];
+const SHOPS = [['prom.ua', n => 'https://prom.ua/ua/search?search_term=' + n], ['dok.ua', n => 'https://dok.ua/result2/query?q=' + n.replace(/-/g, '')]];
 const buyEl = document.getElementById('buy'); let buyQ = '';
 function buyRows(){
   const q = buyQ.trim().toLowerCase(), qn = q.replace(/[\s-]/g, ''), shops = I18N.lang === 'en' ? [...SHOPS, ['Google', n => 'https://www.google.com/search?q=%22' + n + '%22']] : SHOPS;
@@ -2841,7 +2841,7 @@ function buyRows(){
   buyEl.querySelector('#buyL').innerHTML = out.map(({g, L}) => `<div class="bg"><h2><span>${g.j.ic} ${tr(g.j.n)}</span><button type="button" data-job="${SCN.indexOf(g.j)}">${tr('Як замінити')} ▶</button></h2>${L.map(p => `<div class="br"><b>${p.num}</b><span class="nm">${tr(p.name)}</span><span>×${p.qty}</span><span class="sh">${shops.map(([n, u]) => `<a href="${u(p.num)}" target="_blank" rel="noopener noreferrer">${n}</a>`).join('')}</span></div>`).join('')}</div>`).join('') || `<p>${tr('Нічого не знайдено. Тут лише деталі з робіт цього сайту.')}</p>`;
 }
 function buyRender(){
-  buyEl.innerHTML = `<div class="bw"><h1>${tr('Запчастини для робіт')}</h1><p class="mut">${tr('Номери підібрано для одного авто: NLP121, 1ND-TV, MMT, ліве кермо, 2011 рік. Перед замовленням звірте номер за своїм VIN.')}</p><p class="mut">${tr('Кнопка відкриває пошук магазину за номером. Ціну, наявність і виробника дивіться там. Магазини українські; сайт з ними не пов\'язаний. Для avtopro.ua пошук іде через Google.')}</p>
+  buyEl.innerHTML = `<div class="bw"><h1>${tr('Запчастини для робіт')}</h1><p class="mut">${tr('Номери підібрано для одного авто: NLP121, 1ND-TV, MMT, ліве кермо, 2011 рік. Перед замовленням звірте номер за своїм VIN.')}</p><p class="mut">${tr('Кнопка відкриває пошук магазину за номером. Ціну, наявність і виробника дивіться там. Магазини українські; сайт з ними не пов\'язаний.')}</p>
     <input id="buyQ" type="search" autocomplete="off" placeholder="${tr('Номер, назва деталі або робота')}" aria-label="${tr('Номер, назва деталі або робота')}"><div id="buyL" aria-live="polite"></div>
     <p class="mut">📘 ${tr('Повний ремонтний мануал і електросхеми Toyota надає офіційно, за підпискою:')} <a href="https://www.toyota-tech.eu/" target="_blank" rel="noopener noreferrer">toyota-tech.eu</a></p></div>`;
   const i = buyEl.querySelector('#buyQ'); i.value = buyQ; i.oninput = () => { buyQ = i.value; buyRows(); }; buyRows();

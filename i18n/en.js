@@ -1470,7 +1470,7 @@ window.I18N_EN = {
 "Нічого не знайдено. Тут лише деталі з робіт цього сайту.": "Nothing found. Only parts used in the jobs on this site are listed here.",
 "Запчастини для робіт": "Parts for the jobs",
 "Номери підібрано для одного авто: NLP121, 1ND-TV, MMT, ліве кермо, 2011 рік. Перед замовленням звірте номер за своїм VIN.": "The numbers are chosen for one car: NLP121, 1ND-TV, MMT, left-hand drive, 2011. Check the number against your own VIN before ordering.",
-"Кнопка відкриває пошук магазину за номером. Ціну, наявність і виробника дивіться там. Магазини українські; сайт з ними не пов'язаний. Для avtopro.ua пошук іде через Google.": "A button opens a shop search by part number. See the price, availability and maker there. The shops are Ukrainian; this site is not connected with them. The avtopro.ua search goes through Google.",
 "Номер, назва деталі або робота": "Number, part name or job",
-"Повний ремонтний мануал і електросхеми Toyota надає офіційно, за підпискою:": "The full repair manual and wiring diagrams are available officially from Toyota, by subscription:"
+"Повний ремонтний мануал і електросхеми Toyota надає офіційно, за підпискою:": "The full repair manual and wiring diagrams are available officially from Toyota, by subscription:",
+"Кнопка відкриває пошук магазину за номером. Ціну, наявність і виробника дивіться там. Магазини українські; сайт з ними не пов'язаний.": "A button opens a shop search by part number. See the price, availability and maker there. The shops are Ukrainian; this site is not connected with them."
 };
