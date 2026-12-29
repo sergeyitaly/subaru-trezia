@@ -38,3 +38,11 @@
 ## Скіл для іншої моделі
 
 Скопіюйте теку `toyota-manual-builder` у `.claude/skills/` свого проєкту й попросіть Claude Code, наприклад: «створи керівництво з ремонту для Toyota Auris 1.4 D-4D». Матеріали Toyota скіл не містить: їх кожен збирає для свого авто сам.
+
+## Ліцензія
+
+Код, 3D-модель, тексти цього проєкту і скіл — за ліцензією [MIT](LICENSE): їх можна вільно використовувати, змінювати й поширювати, зберігши текст ліцензії та ім'я автора.
+
+Ліцензія не поширюється на чуже: торгові марки й матеріали Toyota та Subaru, а також дані з їхніх документів (моменти, номери деталей, норми). Вони належать своїм власникам.
+
+> **In English:** the code, 3D model, texts and the skill are under the [MIT License](LICENSE). It does not cover trademarks and materials of Toyota and Subaru, or data taken from their documents (torques, part numbers, specifications); these belong to their owners.
