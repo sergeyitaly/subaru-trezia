@@ -282,7 +282,7 @@ class H(http.server.SimpleHTTPRequestHandler):
         if u.path != '/api/prom':
             path = urllib.parse.unquote(u.path)
             parts = [x for x in path.split('/') if x]
-            allowed = path in ('/index.html',) or (parts and parts[0] in SERVE)
+            allowed = path in ('/index.html', '/i18n/en.js') or (parts and parts[0] in SERVE)
             if not allowed or any(x.startswith('.') or x.startswith('_') and x.endswith('.json') for x in parts):
                 self.send_error(404)  # only catalogue pages are served; keys, code and data files stay private
                 return

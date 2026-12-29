@@ -70,6 +70,9 @@ nav{width:100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-rig
 .sv-n{position:sticky;bottom:-8px;margin:8px -12px -8px;padding:6px 12px 8px;background:rgba(16,19,26,.9)}.sv-n button:first-child{background:#2a303b}.sv-n button:disabled{opacity:1;color:#8f98a8}.sv-h button{padding:6px 10px;margin:-6px -6px -6px 0}
 #play,#play svg{width:46px;height:46px}#v3d.to.svc-on #play,#v3d.to.playing #play{left:34px;top:8px}.tip{display:none}.hud{bottom:8px}.hud button{padding:7px 11px;font-size:13px}}
 .gh{flex:none;align-self:center;display:inline-flex;padding:6px 8px;border-radius:50%;color:inherit;opacity:.7}.gh:hover,.gh:focus-visible{opacity:1}
+#lang{margin-left:auto;flex:none;border:1px solid var(--line);background:var(--tab);color:var(--fg);padding:5px 11px;border-radius:999px;font:600 13px/1.3 inherit;font-family:inherit;cursor:pointer}
+@media (max-width:1440px){header:has(nav button:nth-of-type(6)) .brand small{display:none}}      /* local copy: 8 tabs */
+@media (max-width:640px){header{position:relative}#lang{position:absolute;right:8px;top:3px;padding:2px 11px}}
 </style>
 </head>
 <body>
@@ -86,6 +89,7 @@ nav{width:100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-rig
     <button role="tab" aria-selected="false" data-tab="om" data-src="OwnersManual/Toyota_Verso-S_Owners_Manual_OM52C42E_EN.pdf">📗 Посібник</button>
     <a class="gh" href="https://github.com/sergeyitaly/subaru-trezia" target="_blank" rel="noopener" title="Код і скіл на GitHub" aria-label="Код і скіл на GitHub"><svg viewBox="0 0 16 16" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg></a>
   </nav>
+  <button id="lang" type="button">EN</button>
 </header>
 <main>
   <section id="v3d" class="on">
@@ -114,7 +118,25 @@ nav{width:100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-rig
   <section id="om"><iframe title="Посібник власника"></iframe></section>
 </main>
 
+<script src="i18n/en.js"></script>
 <script>
+// language: Ukrainian text in this file is the source and the key; i18n/en.js holds the English text. A missing key stays Ukrainian and is listed in I18N.miss
+const I18N = {lang: 'uk', miss: new Set(), ui: new Map()};
+try{ I18N.lang = new URLSearchParams(location.search).get('lang') || localStorage.getItem('lang') || 'uk'; }catch(e){}
+if(I18N.lang !== 'en' || !window.I18N_EN) I18N.lang = 'uk';
+function tr(s){ if(I18N.lang === 'uk' || typeof s !== 'string') return s; const t = window.I18N_EN[s]; if(t !== undefined) return t; if(!/[а-яіїєґ]/i.test(s)) return s;
+  if(BLOCK.test(s)) return s.split(BLOCK).map(x => x[0] === '<' && BLOCK.test(x) ? x.replace(/title="([^"]+)"/, (_, v) => `title="${tr(v)}"`) : tr2(x)).join('');
+  I18N.miss.add(s); return s; }
+const BLOCK = /(<\/?(?:p|ul|ol|li|table|tr|td|div|button)\b[^>]*>)/, tr2 = x => { const m = x.match(/^(\s*)([^]*?)(\s*)$/); return m[1] + tr(m[2]) + m[3]; };      // HTML is translated paragraph by paragraph
+// text of a fixed element: remembered, so that it can be shown again in the other language; s = source text or a function
+function ui(el, s, attr = ''){ let m = I18N.ui.get(el); if(!m) I18N.ui.set(el, m = {}); m[attr] = s; const t = typeof s === 'function' ? s() : tr(s); if(attr) el.setAttribute(attr, t); else el.textContent = t; }
+document.querySelectorAll('header *, main *').forEach(el => { if(!el.children.length && /[а-яіїєґ]/i.test(el.textContent)) ui(el, el.textContent); for(const a of ['title', 'aria-label']) if(/[а-яіїєґ]/i.test(el.getAttribute(a) || '')) ui(el, el.getAttribute(a), a); });
+const langBtn = document.getElementById('lang');
+function setLang(l){ I18N.lang = l; try{ localStorage.setItem('lang', l); }catch(e){} document.documentElement.lang = l; langBtn.textContent = l === 'en' ? 'UA' : 'EN'; langBtn.title = l === 'en' ? 'Українською' : 'In English'; langBtn.setAttribute('aria-label', langBtn.title);
+  for(const [el, m] of I18N.ui) for(const a in m) ui(el, m[a], a);
+  window.dispatchEvent(new CustomEvent('langchange3d')); document.querySelectorAll('#diag iframe').forEach(f => f.contentWindow && f.contentWindow.postMessage({lang: l}, '*')); }
+langBtn.onclick = () => { try{ const u = new URL(location.href); if(u.searchParams.has('lang')){ u.searchParams.delete('lang'); history.replaceState(null, '', u); } }catch(e){} setLang(I18N.lang === 'en' ? 'uk' : 'en'); };      // a ?lang= in the address must not win after a reload
+setLang(I18N.lang);
 // tabs: load each page on first open; reload the order list every time (it changes)
 document.querySelectorAll('nav button').forEach(b => b.addEventListener('click', () => {
   document.querySelectorAll('nav button').forEach(x => x.setAttribute('aria-selected', x === b));
@@ -122,7 +144,7 @@ document.querySelectorAll('nav button').forEach(b => b.addEventListener('click',
   document.querySelectorAll('main section').forEach(s => s.classList.toggle('on', s.id === b.dataset.tab));
   b.scrollIntoView({block: 'nearest', inline: 'center'});
   const fr = document.querySelector('#' + b.dataset.tab + ' iframe');
-  if(fr && b.dataset.src && (!fr.src || b.dataset.tab === 'list')) fr.src = b.dataset.src;
+  if(fr && b.dataset.src && (!fr.src || b.dataset.tab === 'list')) fr.src = b.dataset.src + (b.dataset.tab === 'diag' && I18N.lang === 'en' ? '?lang=en' : '');
   window.dispatchEvent(new Event('resize'));
 }));
 </script>
@@ -1805,7 +1827,7 @@ function roadTick(c, e){
   // wrench: goes round the five nuts in the manual's order
   if(c.wloo > 0.6 || c.wtq > 0.6){ const u = svc.time / 1.5, i = Math.floor(u) % 5, f = e(u % 1), [x, y] = ROAD.ORD[i]; ROAD.wr.visible = true; ROAD.wr.position.set(FAX + x, TR + y, ZW + 0.058); ROAD.wr.rotation.z = c.wtq > 0.6 ? 0.55 - 0.85 * f : -0.45 + 0.85 * f; }
   const air = c.airh > 0.5; ROAD.comp.visible = air; ROAD.hose.visible = air; ROAD.sealant.visible = c.kit > 0.5; ROAD.needle.rotation.z = -Math.PI * 0.75 - svc.px / 5 * Math.PI * 1.5;
-  for(const l of svc.labels || []) if(l.obj === BAY.aGauge){ const q = svc.px.toFixed(1).replace('.', ',') + ' бар'; if(l.el.textContent !== q) l.el.textContent = q; }
+  for(const l of svc.labels || []) if(l.obj === BAY.aGauge){ const q = (I18N.lang === 'en' ? svc.px.toFixed(1) + ' bar' : svc.px.toFixed(1).replace('.', ',') + ' бар'); if(l.el.textContent !== q) l.el.textContent = q; }
 }
 // own materials per part: highlighting one must not light up its neighbours
 for(const n of ['atb', 'inj', 'injCl', 'injPipe', 'leak', 'glow', 'glowStrip', 'glowNut', 'rail', 'foam', 'injSeat', 'egrH']){ const m = new Map(); BAY[n].traverse(o => { if(!o.isMesh || NEWC.some(q => q[0] === o.material)) return; if(!m.has(o.material)) m.set(o.material, o.material.clone()); o.material = m.get(o.material); }); }
@@ -1831,8 +1853,8 @@ let winT = 0, winTarget = 0, doorT = 0, doorTarget = 0, driveT = -1, inside = fa
 const st = document.getElementById('st');
 const IDLE_TXT = 'Стилізована модель (не офіційна 3D-модель) · Subaru Trezia / Toyota Verso-S · сріблястий';
 const ease = t => t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
-function setDoors(open){ doorTarget = open ? 1 : 0; st.textContent = open ? 'Двері та багажник відчинено' : 'Двері зачинено'; }
-function setWindows(open){ winTarget = open ? 1 : 0; st.textContent = open ? 'Опускаємо скло у дверях' : 'Піднімаємо скло'; }
+function setDoors(open){ doorTarget = open ? 1 : 0; ui(st, open ? 'Двері та багажник відчинено' : 'Двері зачинено'); }
+function setWindows(open){ winTarget = open ? 1 : 0; ui(st, open ? 'Опускаємо скло у дверях' : 'Піднімаємо скло'); }
 function lights(on, brake){ headM.emissiveIntensity = on ? 2.2 : 0.15; tailM.emissiveIntensity = brake ? 3 : (on ? 1.0 : 0.25); tailTexM.emissiveIntensity = brake ? 4 : (on ? 1.6 : 0.4); }
 // seen from the driver's seat the glazing is nearly clear, from outside it looks dark
 function glassTint(inCabin){ glass.opacity = inCabin ? 0.12 : 0.86; glassDark.opacity = inCabin ? 0.55 : 0.95; glass.envMapIntensity = inCabin ? 0.15 : 0.9; }
@@ -1840,7 +1862,7 @@ function outsideView(){
   inside = false; glassTint(false); camera.near = 0.1; camera.updateProjectionMatrix();
   controls.minDistance = 2.4; controls.maxDistance = 16; controls.enablePan = false;
   camera.position.set(5.6, 2.3, 6.0); controls.target.set(0, 0.78, 0);
-  document.getElementById('bIn').textContent = '🪑 Салон';
+  ui(document.getElementById('bIn'), '🪑 Салон');
 }
 function insideView(){
   glassTint(true);
@@ -1851,32 +1873,32 @@ function insideView(){
   controls.target.copy(eye.clone().lerp(look, 0.10));
   camera.position.copy(eye);
   controls.minDistance = 0.02; controls.maxDistance = 0.9;
-  st.textContent = 'Салон: обертайте, щоб роззирнутися · колесо — ближче/далі · 🚗 Ззовні — назад';
-  document.getElementById('bIn').textContent = '🚗 Ззовні';
+  ui(st, 'Салон: обертайте, щоб роззирнутися · колесо — ближче/далі · 🚗 Ззовні — назад');
+  ui(document.getElementById('bIn'), '🚗 Ззовні');
 }
-function drive(){ if(driveT >= 0 || svc.on) return; if(inside) outsideView(); setDoors(false); controls.autoRotate = false; driveT = 0; lights(true, true); st.textContent = 'Поїхали…'; }
+function drive(){ if(driveT >= 0 || svc.on) return; if(inside) outsideView(); setDoors(false); controls.autoRotate = false; driveT = 0; lights(true, true); ui(st, 'Поїхали…'); }
 function reset(){
   driveT = -1; play.hold = false; carRoot.position.set(0, 0, 0); carRoot.visible = true; doorT = doorTarget = 0; winT = winTarget = 0; lights(false, false);
-  outsideView(); controls.autoRotate = true; st.textContent = IDLE_TXT;
+  outsideView(); controls.autoRotate = true; ui(st, IDLE_TXT);
 }
 // automatic excursion: one button for the three 3D tabs (triangle = play, two bars = pause). It runs in a loop until paused; pausing keeps the place.
 // the 3D tab has its own list of scenes [seconds, action]; the other two tabs go through every step of every job on their side list
 const play = {on: false, mode: '', t: 0, dur: 1, key: null, i3: -1, idx: 0, hold: false, lamp: -1}, playBtn = document.getElementById('play'), playRing = playBtn.querySelector('.ring');
 const shot = (p, q) => { controls.autoRotate = false; camera.position.set(...p); controls.target.set(...q); };
 const SCENES = [
-  [6.5, () => { reset(); st.textContent = 'Огляд кузова'; controls.autoRotateSpeed = 6; }],
-  [2.6, () => { shot([2.3, 1.15, -4.6], [0, 0.70, -0.9]); st.textContent = 'Перед: фари, решітка, бампер'; }],
-  [2.6, () => { shot([2.4, 1.35, 4.7], [0, 0.80, 0.9]); st.textContent = 'Зад: ліхтарі, скло, поріг бампера'; }],
+  [6.5, () => { reset(); ui(st, 'Огляд кузова'); controls.autoRotateSpeed = 6; }],
+  [2.6, () => { shot([2.3, 1.15, -4.6], [0, 0.70, -0.9]); ui(st, 'Перед: фари, решітка, бампер'); }],
+  [2.6, () => { shot([2.4, 1.35, 4.7], [0, 0.80, 0.9]); ui(st, 'Зад: ліхтарі, скло, поріг бампера'); }],
   [3.4, () => { shot([4.7, 1.45, -1.3], [0, 0.85, -0.05]); setWindows(true); }],
   [2.8, () => setWindows(false)],
   [3.2, () => { shot([5.6, 2.3, 6.0], [0, 0.78, 0]); setDoors(true); }],
-  [2.6, () => { shot([0.7, 1.75, 4.1], [0, 0.72, 1.2]); st.textContent = 'Багажник'; }],
+  [2.6, () => { shot([0.7, 1.75, 4.1], [0, 0.72, 1.2]); ui(st, 'Багажник'); }],
   [3.0, () => insideView()],
   [2.2, () => { outsideView(); setDoors(false); }],
   [9.8, () => drive()],
 ];
 function playSet(on){
-  if(on === play.on) return; play.on = on; playBtn.setAttribute('aria-pressed', on); const l = on ? 'Автопоказ: пауза' : 'Автопоказ: пуск'; playBtn.setAttribute('aria-label', l); playBtn.title = l;
+  if(on === play.on) return; play.on = on; playBtn.setAttribute('aria-pressed', on); const l = on ? 'Автопоказ: пауза' : 'Автопоказ: пуск'; ui(playBtn, l, 'aria-label'); ui(playBtn, l, 'title');
   playView(); if(play.mode) return; play.hold = !on && driveT >= 0;                         // 3D tab: the drive-away freezes too
   if(!on){ play.rot = play.i3 === 0 && controls.autoRotate; if(play.rot) controls.autoRotate = false; controls.autoRotateSpeed = 1.2; } else if(play.rot && play.i3 === 0){ controls.autoRotate = true; controls.autoRotateSpeed = 6; }
 }
@@ -2469,23 +2491,23 @@ for(const m of [...airMats, ...CAB.cabinMats]) m.userData.c0 = m.color.clone();
 for(const k of KEYS) svc.cur[k] = svc.tgt[k] = 0;
 const panel = document.getElementById('svc'), lab = document.getElementById('labels');
 const hasTab = t => !!document.querySelector(`nav button[data-tab="${t}"]`);      // the public copy has no catalogue and manual tabs
-function partRow(p){ return `<tr><td><b>${p.num}</b></td><td>${p.name}</td><td>×${p.qty}</td>${hasTab('epc') ? `<td><a href="#" data-c="${p.code}" data-r="${p.ref}">каталог ↗</a></td>` : ''}</tr>`; }
+function partRow(p){ return `<tr><td><b>${p.num}</b></td><td>${tr(p.name)}</td><td>×${p.qty}</td>${hasTab('epc') ? `<td><a href="#" data-c="${p.code}" data-r="${p.ref}">${tr('каталог ↗')}</a></td>` : ''}</tr>`; }
 function showStep(i){
   svc.i = clamp(i, 0, svc.steps.length - 1); const s = svc.steps[svc.i]; if(!svc.tour) doorTarget = s.doors ? 1 : 0; svc.px = s.p ? s.p[0] : 0.3;
   for(const k of KEYS) svc.tgt[k] = (s.st && s.st[k]) || 0;
-  panel.scrollTop = 0; panel.innerHTML = `<div class="sv-h"><span>${svc.title} · крок ${svc.i + 1}/${svc.steps.length}</span><button id="svX" title="Вийти">✕</button></div>
-    <h3>${s.t}</h3>${s.html}
-    ${s.torque ? `<div class="tq">🔩 Момент: <b>${s.torque}</b>${s.src ? `<br><span class="mut">${s.src}</span>` : ''}</div>` : ''}
+  panel.scrollTop = 0; panel.innerHTML = `<div class="sv-h"><span>${tr(svc.title)} · ${tr('крок')} ${svc.i + 1}/${svc.steps.length}</span><button id="svX" title="${tr('Вийти')}">✕</button></div>
+    <h3>${tr(s.t)}</h3>${tr(s.html)}
+    ${s.torque ? `<div class="tq">🔩 ${tr('Момент')}: <b>${tr(s.torque)}</b>${s.src ? `<br><span class="mut">${tr(s.src)}</span>` : ''}</div>` : ''}
     ${s.parts ? `<table>${s.parts.map(partRow).join('')}</table>` : ''}
-    ${s.tools ? `<p class="mut">🧰 ${s.tools}</p>` : ''}
-    <div class="sv-n"><button id="svP" ${svc.i ? '' : 'disabled'}>◀ Назад</button><button id="svN">${svc.i < svc.steps.length - 1 ? 'Далі ▶' : 'Готово ✓'}</button></div>`;
+    ${s.tools ? `<p class="mut">🧰 ${tr(s.tools)}</p>` : ''}
+    <div class="sv-n"><button id="svP" ${svc.i ? '' : 'disabled'}>◀ ${tr('Назад')}</button><button id="svN">${svc.i < svc.steps.length - 1 ? tr('Далі') + ' ▶' : tr('Готово') + ' ✓'}</button></div>`;
   if(svc.tour){ simReset(s.sim); if(doorTarget) setDoors(false); if(winTarget) setWindows(false); tourPanel(s); const rp = panel.querySelector('[data-rep]'); if(rp) rp.onclick = () => simReset(s.sim); }
   panel.querySelector('#svX').onclick = () => { playSet(false); svcExit(); };
   panel.querySelector('#svP').onclick = () => showStep(svc.i - 1);
   panel.querySelector('#svN').onclick = () => (svc.i < svc.steps.length - 1 ? showStep(svc.i + 1) : play.on ? playJob(play.idx + 1) : svcExit());
   panel.querySelectorAll('a[data-c]').forEach(a => a.onclick = ev => { ev.preventDefault(); openCatalog(a.dataset.c, a.dataset.r); });
   // labels
-  lab.innerHTML = ''; svc.labels = (s.labels || []).map(([n, t]) => { const d = document.createElement('div'); d.className = 'lbl'; d.textContent = t; lab.appendChild(d); return {obj: BAY[n], el: d}; });
+  lab.innerHTML = ''; svc.labels = (s.labels || []).map(([n, t]) => { const d = document.createElement('div'); d.className = 'lbl'; d.textContent = tr(t); lab.appendChild(d); return {obj: BAY[n], el: d}; });
   // old filters are dirty until the step that fits the new one
   const filt = svc.steps === FILTER_STEPS;
   for(const m of airMats){ m.color.copy(m.userData.c0); if(filt && !(s.st && s.st.anew)) m.color.multiply(DIRT_A); }
@@ -2498,7 +2520,7 @@ function showStep(i){
   else svc.camTo = {p: new THREE.Vector3(s.cam[0], s.cam[1], s.cam[2]), t: new THREE.Vector3(s.cam[3], s.cam[4], s.cam[5]), near: 0.05};
   svc.camFrom = {p: car.worldToLocal(camera.position.clone()), t: car.worldToLocal(controls.target.clone())};
   if(!!s.cabin !== !!svc.wasCabin) svc.camFrom = svc.camTo;          // no flight through the bodywork
-  svc.wasCabin = s.cabin; svc.camT = 0; st.textContent = 'Крок ' + (svc.i + 1) + ': ' + s.t;
+  svc.wasCabin = s.cabin; svc.camT = 0; ui(st, () => tr('Крок') + ' ' + (svc.i + 1) + ': ' + tr(s.t));
 }
 function openCatalog(code, ref){
   const b = document.querySelector('nav button[data-tab="epc"]'); b.click();
@@ -2514,7 +2536,7 @@ function svcStart(steps = OIL_STEPS, title = '🛢 Заміна оливи і ф
 function svcExit(){
   svc.on = false; doorTarget = 0; cabLight.intensity = 0; for(const m of [...airMats, ...CAB.cabinMats]) m.color.copy(m.userData.c0); lcd('N  5.0'); clusterTex.needsUpdate = true; for(const k of KEYS) svc.tgt[k] = 0; panel.style.display = 'none'; lab.innerHTML = ''; svc.labels = [];
   document.getElementById('v3d').classList.remove('svc-on'); playView();
-  controls.maxPolarAngle = Math.PI * 0.49; camera.near = 0.1; camera.updateProjectionMatrix(); outsideView(); st.textContent = IDLE_TXT; markJob();
+  controls.maxPolarAngle = Math.PI * 0.49; camera.near = 0.1; camera.updateProjectionMatrix(); outsideView(); ui(st, IDLE_TXT); markJob();
 }
 function extraTick(c, e){
   const sn = Math.sin(svc.time * 4), t2 = (v, a, b) => e(clamp((v - a) / (b - a), 0, 1));
@@ -2618,21 +2640,21 @@ const buzz = n => { SIM.buzz = 0.6 * n; SIM.buzzN = n; };
 const READY = {ign: 2, eng: 1, hb: 0, belt: 1, rpm: 850, cold: 0};
 function shiftTo(g){ SIM.gear = clamp(g, 1, 6); SIM.sh = SIM.es ? 0.35 : 0.55; SIM.cd = 1.1; }
 function setLever(l){ const S = SIM; if(l === S.lever) return;
-  if(S.ign < 2) return say('Важіль заблоковано: увімкніть запалювання (ON)');
-  if(S.lever === 'N' && S.brk < 0.3) return say('З N важіль не вийде без гальма: натисніть педаль');
-  if((l === 'R' || S.lever === 'R') && S.v > 2) return say('Спершу повністю зупиніться');
+  if(S.ign < 2) return say(tr('Важіль заблоковано: увімкніть запалювання (ON)'));
+  if(S.lever === 'N' && S.brk < 0.3) return say(tr('З N важіль не вийде без гальма: натисніть педаль'));
+  if((l === 'R' || S.lever === 'R') && S.v > 2) return say(tr('Спершу повністю зупиніться'));
   const mv = S.v > 5; S.lever = l; S.tmp = 0; S.slot = null; if(l !== 'E') S.es = 0; if(!mv) S.gear = 1;
-  if(l === 'R'){ buzz(1); say('R: лунає сигнал заднього ходу'); } else say({N: 'N — нейтраль', E: 'E — робот перемикає сам', M: 'M — передачі вибираєте ви'}[l]); }
+  if(l === 'R'){ buzz(1); say(tr('R: лунає сигнал заднього ходу')); } else say(tr({N: 'N — нейтраль', E: 'E — робот перемикає сам', M: 'M — передачі вибираєте ви'}[l])); }
 function shiftReq(d, byLever){ const S = SIM; if(byLever){ S.slot = d > 0 ? '+' : '-'; setTimeout(() => { if(S.slot === '+' || S.slot === '-') S.slot = null; }, 350); } else S.pads = d;
-  if(S.lever !== 'M' && !(S.lever === 'E' && !byLever)) return say(S.lever === 'E' ? 'Важіль + / − працює лише в M' : 'Спершу оберіть E або M');
+  if(S.lever !== 'M' && !(S.lever === 'E' && !byLever)) return say(tr(S.lever === 'E' ? 'Важіль + / − працює лише в M' : 'Спершу оберіть E або M'));
   const n = S.gear + d, r = S.v / KG[clamp(n, 1, 6)] * 1000; if(n < 1 || n > 6) return;
-  if(d < 0 && r > 4800){ buzz(2); return say('Два сигнали: зниження заборонено, оберти були б ' + Math.round(r / 100) * 100); }
-  if(d > 0 && r < 950){ return say('Зарано: на вищій передачі було б лише ' + Math.round(r / 50) * 50 + ' об/хв'); }
-  if(S.lever === 'E') S.tmp = 1; shiftTo(n); say((d > 0 ? 'Вище' : 'Нижче') + ': ' + n + ' передача'); }
-function setEs(){ const S = SIM; if(S.lever !== 'E') return say('Es вмикається лише коли важіль у E'); S.es = S.es ? 0 : 1; say(S.es ? 'Es увімкнено: перемикання пізніше' : 'Es вимкнено'); }
+  if(d < 0 && r > 4800){ buzz(2); return say(tr('Два сигнали: зниження заборонено, оберти були б') + ' ' + Math.round(r / 100) * 100); }
+  if(d > 0 && r < 950){ return say(tr('Зарано: на вищій передачі було б лише') + ' ' + Math.round(r / 50) * 50 + ' ' + tr('об/хв')); }
+  if(S.lever === 'E') S.tmp = 1; shiftTo(n); say(tr(d > 0 ? 'Вище' : 'Нижче') + ': ' + n + ' ' + tr('передача')); }
+function setEs(){ const S = SIM; if(S.lever !== 'E') return say(tr('Es вмикається лише коли важіль у E')); S.es = S.es ? 0 : 1; say(tr(S.es ? 'Es увімкнено: перемикання пізніше' : 'Es вимкнено')); }
 function setKey(k){ const S = SIM, o = S.ign; k = clamp(k, 0, 3);
-  if(k === 3){ if(S.eng) return say('Двигун уже працює'); if(S.lever !== 'N') return say('Запуск лише в N'); if(S.brk < 0.3) return say('Натисніть гальмо'); if(o < 2) return say('Спершу ON'); if(S.glow > 0) return say('Зачекайте: ще горить спіраль'); S.crk = 0.001; }
-  if(k < 2 && o >= 2 && S.v > 1) return say('На ходу запалювання не вимикають');
+  if(k === 3){ if(S.eng) return say(tr('Двигун уже працює')); if(S.lever !== 'N') return say(tr('Запуск лише в N')); if(S.brk < 0.3) return say(tr('Натисніть гальмо')); if(o < 2) return say(tr('Спершу ON')); if(S.glow > 0) return say(tr('Зачекайте: ще горить спіраль')); S.crk = 0.001; }
+  if(k < 2 && o >= 2 && S.v > 1) return say(tr('На ходу запалювання не вимикають'));
   if(k >= 2 && o < 2){ S.chk = 4; S.glow = 3; } if(k < 2){ S.eng = 0; S.es = 0; S.glow = 0; S.trc = S.vsc = 0; } S.ign = k; }
 const hold = (S, vt, m = 0.6) => { S.gas = clamp((vt - S.v) * 0.09 + 0.10, 0, m); S.brk = S.v > vt + 4 ? 0.35 : 0; };
 function simLamps(){ const S = SIM, on = S.ign >= 2, L = new Set(), blink = (S.t * 1.5) % 1 < 0.5; if(on){
@@ -2664,10 +2686,10 @@ let clusterT = 0, lampSel = 'oil', wasTour = false;
 function simReset(p){ for(const k of Object.keys(SIM)) delete SIM[k]; Object.assign(SIM, SIM0, p || {}); if(SIM.ign >= 2 && !SIM.eng && p && p.chk === undefined) SIM.chk = 4; }
 function simTick(dt){
   const on = svc.on && svc.tour, S = SIM; BELT.g.visible = on; if(CTL.webD) CTL.webD.visible = !on;
-  if(!on){ if(wasTour){ wasTour = false; simReset(); roadZ = 0; worldFollow(0); lights(false, false); for(const m of [...turnM[1], ...turnM[-1]]) m.emissiveIntensity = 0.3; for(const o of [...HALO.rev, ...HALO.head, ...HALO[1], ...HALO[-1]]) o.visible = false; sw.visible = true; CTL.stalks.forEach(o => o.visible = true); Object.assign(VIS, {brk: 0, gas: 0, key: 0, hb: 1, lx: CTL.pos.N[0], ly: CTL.pos.N[1]}); ctlPose(); lcd('N  5.0'); setDoors(false); setWindows(false); st.textContent = IDLE_TXT; drv.style.display = 'none'; } return; }
+  if(!on){ if(wasTour){ wasTour = false; simReset(); roadZ = 0; worldFollow(0); lights(false, false); for(const m of [...turnM[1], ...turnM[-1]]) m.emissiveIntensity = 0.3; for(const o of [...HALO.rev, ...HALO.head, ...HALO[1], ...HALO[-1]]) o.visible = false; sw.visible = true; CTL.stalks.forEach(o => o.visible = true); Object.assign(VIS, {brk: 0, gas: 0, key: 0, hb: 1, lx: CTL.pos.N[0], ly: CTL.pos.N[1]}); ctlPose(); lcd('N  5.0'); setDoors(false); setWindows(false); ui(st, IDLE_TXT); drv.style.display = 'none'; } return; }
   wasTour = true; S.t += dt; const step = svc.steps[svc.i]; if(step.auto) step.auto(S.t, S, dt);
   S.chk = Math.max(0, S.chk - dt); if(S.ign >= 2) S.glow = Math.max(0, S.glow - dt); S.sh = Math.max(0, S.sh - dt); S.cd = Math.max(0, S.cd - dt); S.msgT -= dt; S.buzz = Math.max(0, S.buzz - dt);
-  if(S.crk){ S.crk += dt; S.rpm = 240 + 40 * Math.sin(S.t * 30); if(S.crk > 1.1){ S.crk = 0; S.eng = 1; S.ign = 2; S.rpm = 1150; S.chk = 0; say('Двигун працює'); } }
+  if(S.crk){ S.crk += dt; S.rpm = 240 + 40 * Math.sin(S.t * 30); if(S.crk > 1.1){ S.crk = 0; S.eng = 1; S.ign = 2; S.rpm = 1150; S.chk = 0; say(tr('Двигун працює')); } }
   // engine, clutch, gearbox
   const R = S.lever === 'R', drv2 = S.eng && S.lever !== 'N', k = R ? KR : KG[S.gear], lock = S.v / k * 1000; let a = 0;
   if(!S.crk){ let rt = S.eng ? 850 + S.gas * 3900 : 0, q = 5;
@@ -2677,7 +2699,7 @@ function simTick(dt){
   if(S.v > 0.02 || a > 0) a -= 0.07 + S.v * S.v * 1.6e-5; a -= S.brk * 6 + S.hb * 3.5; S.v = Math.max(0, S.v + a * 3.6 * dt);
   // automatic shifting: E and Es; in M only the protective downshift
   if(drv2 && !R && S.sh <= 0 && S.cd <= 0){ const r = S.v / KG[S.gear] * 1000, auto = S.lever === 'E' && !S.tmp;
-    if(auto && S.gear < 6 && r > (S.es ? 2950 + S.gas * 1500 : 2000 + S.gas * 1900)) shiftTo(S.gear + 1); else if(S.gear > 1 && r < (auto ? (S.es ? 1450 : 1000) : 950)){ shiftTo(S.gear - 1); if(!auto) say('Робот сам увімкнув ' + S.gear + ': оберти впали'); } }
+    if(auto && S.gear < 6 && r > (S.es ? 2950 + S.gas * 1500 : 2000 + S.gas * 1900)) shiftTo(S.gear + 1); else if(S.gear > 1 && r < (auto ? (S.es ? 1450 : 1000) : 950)){ shiftTo(S.gear - 1); if(!auto) say(tr('Оберти впали, робот сам увімкнув') + ' ' + S.gear); } }
   if(S.v < 0.3 && S.lever === 'E' && !S.tmp && S.gas < 0.03) S.gear = 1;
   const dz = (R ? 1 : -1) * S.v / 3.6 * dt; S.dist += Math.abs(dz); if(dz){ roadZ += dz; worldFollow(roadZ); for(const w of wheels) w.rotation.z += dz / TR; for(const b of brakes) b.disc.rotation.z = wheels[0].rotation.z; }
   // lamps outside
@@ -2699,18 +2721,18 @@ Object.assign(VIS, {lx: CTL.pos.N[0], ly: CTL.pos.N[1], hb: 1}); ctlPose();
 // read-out over the picture
 const drv = document.getElementById('drv'); drv.innerHTML = '<div class="g"><b id="dG"></b><small id="dM"></small></div><div class="r"><div class="bar"><i id="dR"></i></div><span id="dT"></span></div><div class="m" id="dS"></div>';
 function hudDraw(){ const S = SIM, s = svc.steps[svc.i]; drv.style.display = s.drv ? 'flex' : 'none'; if(!s.drv) return; const $ = i => document.getElementById(i), r = S.rpm;
-  $('dG').textContent = S.lever === 'R' || S.lever === 'N' ? S.lever : S.gear; $('dM').textContent = S.lever === 'E' ? (S.es ? 'Es' : 'E') + (S.tmp ? ' · тимчасово' : ' · авто') : S.lever === 'M' ? 'M · ручний' : S.lever === 'R' ? 'задній хід' : 'нейтраль';
-  $('dR').style.width = clamp(r / 60, 0, 100) + '%'; $('dR').style.background = r > 4800 ? '#ff3a2c' : r > 3000 ? '#ffab1c' : r > 1400 ? '#46e02c' : '#8fa0b5'; $('dT').textContent = `${Math.round(r / 50) * 50} об/хв · ${Math.round(S.v)} км/год`;
+  $('dG').textContent = S.lever === 'R' || S.lever === 'N' ? S.lever : S.gear; $('dM').textContent = S.lever === 'E' ? (S.es ? 'Es' : 'E') + ' · ' + tr(S.tmp ? 'тимчасово' : 'авто') : tr(S.lever === 'M' ? 'M · ручний' : S.lever === 'R' ? 'задній хід' : 'нейтраль');
+  $('dR').style.width = clamp(r / 60, 0, 100) + '%'; $('dR').style.background = r > 4800 ? '#ff3a2c' : r > 3000 ? '#ffab1c' : r > 1400 ? '#46e02c' : '#8fa0b5'; $('dT').textContent = `${Math.round(r / 50) * 50} ${tr('об/хв')} · ${Math.round(S.v)} ${tr('км/год')}`;
   const adv = !S.eng ? '' : S.lever === 'M' && S.v > 3 ? (r > 4300 ? 'Перемикайте вище (+)' : r > 2600 && S.gas < 0.5 && S.gear < 6 ? 'Можна вище (+)' : r < 1250 && S.gear > 1 ? 'Замало обертів: нижче (−)' : '') : '';
-  $('dS').textContent = (S.buzz > 0 ? '🔔 ' + (S.buzzN > 1 ? S.buzzN + ' сигнали · ' : '') : '') + (S.msgT > 0 ? S.msg : adv); }
-const omLink = p => !hasTab('om') ? `с. ${p}` : `<a href="#" data-om="${String(p).match(/\d+/)[0]}">с. ${p}</a>`;
+  $('dS').textContent = (S.buzz > 0 ? '🔔 ' + (S.buzzN > 1 ? S.buzzN + ' ' + tr('сигнали') + ' · ' : '') : '') + (S.msgT > 0 ? S.msg : tr(adv)); }
+const omLink = p => !hasTab('om') ? `${tr('с.')} ${p}` : `<a href="#" data-om="${String(p).match(/\d+/)[0]}">${tr('с.')} ${p}</a>`;
 panel.addEventListener('click', e => { const a = e.target.closest('[data-om]'); if(!a) return; e.preventDefault(); const b = document.querySelector('nav button[data-tab="om"]'), f = document.querySelector('#om iframe'), u = b.dataset.src + '#page=' + a.dataset.om; f.removeAttribute('src'); b.click(); f.src = 'about:blank'; setTimeout(() => { f.src = u; }, 60); });
 // widgets inside the step panel
 function tourPanel(s){ const w = panel.querySelector('#wid'); if(!w) return;
-  if(s.wid === 'lamps'){ const show = () => { const l = LAMP[lampSel]; w.innerHTML = `<div class="lcard" style="border-color:${l.c}"><b style="color:${l.c}">${l.n}</b><p>${l.d}</p><p><b>Що робити:</b> ${l.a}</p><p class="mut">Посібник: ${omLink(l.p)} · схема панелі ${omLink(201)} · позначення ${omLink('203')}, ${omLink('205')}</p></div><div class="lgrid">${LAMPS.map(q => `<button data-l="${q.id}" title="${q.n}" aria-label="${q.n}" aria-pressed="${q.id === lampSel}"><canvas width="68" height="68"></canvas></button>`).join('')}</div>`;
+  if(s.wid === 'lamps'){ const show = () => { const l = LAMP[lampSel]; w.innerHTML = `<div class="lcard" style="border-color:${l.c}"><b style="color:${l.c}">${tr(l.n)}</b><p>${tr(l.d)}</p><p><b>${tr('Що робити:')}</b> ${tr(l.a)}</p><p class="mut">${tr('Посібник')}: ${omLink(l.p)} · ${tr('схема панелі')} ${omLink(201)} · ${tr('позначення')} ${omLink('203')}, ${omLink('205')}</p></div><div class="lgrid">${LAMPS.map(q => `<button data-l="${q.id}" title="${tr(q.n)}" aria-label="${tr(q.n)}" aria-pressed="${q.id === lampSel}"><canvas width="68" height="68"></canvas></button>`).join('')}</div>`;
       w.querySelectorAll('button').forEach(b => { const q = LAMP[b.dataset.l], g = b.firstChild.getContext('2d'); g.translate(34, 34); g.scale(2, 2); g.strokeStyle = g.fillStyle = q.c; g.lineWidth = 2.4; g.lineCap = g.lineJoin = 'round'; q.i(g); b.onclick = () => { lampSel = q.id; show(); }; }); }; tourPanel.show = show; show(); }
-  if(s.wid === 'drive'){ w.innerHTML = `<div class="dgrid"><button data-k="key">🔑 Ключ далі</button><button data-k="off">⏹ Вимкнути</button><button data-k="belt">Ремінь</button><button data-k="hb">Ручник</button></div><div class="dgrid"><button data-l="R">R</button><button data-l="N">N</button><button data-l="E">E</button><button data-l="M">M</button></div><div class="dgrid"><button data-k="dn">− нижче</button><button data-k="up">+ вище</button><button data-k="es">Es</button><button data-k="ret" title="Утримати пелюстку +">Повернути авто</button></div><div class="dgrid"><button data-k="tl">⇦</button><button data-k="tr">⇨</button><button data-k="beam">Фари</button><button data-k="haz">Аварійка</button></div><div class="dgrid big"><button data-h="brk">Гальмо ↓</button><button data-h="gas">Газ ↑</button></div><p class="mut">З клавіатури: ↑ газ, ↓ гальмо, Z нижче, X вище. Модель руху спрощена.</p>`;
-    const act = {key: () => setKey(SIM.ign + 1), off: () => setKey(0), belt: () => { SIM.belt = SIM.belt ? 0 : 1; }, hb: () => { SIM.hb = SIM.hb ? 0 : 1; }, dn: () => shiftReq(-1), up: () => shiftReq(1), es: setEs, ret: () => { if(SIM.lever === 'E' && SIM.tmp){ SIM.tmp = 0; say('Повернулись до ' + (SIM.es ? 'Es' : 'E')); } }, tl: () => { SIM.tl = SIM.tl < 0 ? 0 : -1; }, tr: () => { SIM.tl = SIM.tl > 0 ? 0 : 1; }, beam: () => { SIM.beam = (SIM.beam + 1) % 3; say(['Світло вимкнено', 'Ближнє світло', 'Дальнє світло'][SIM.beam]); }, haz: () => { SIM.haz = SIM.haz ? 0 : 1; }};
+  if(s.wid === 'drive'){ w.innerHTML = tr(`<div class="dgrid"><button data-k="key">🔑 Ключ далі</button><button data-k="off">⏹ Вимкнути</button><button data-k="belt">Ремінь</button><button data-k="hb">Ручник</button></div><div class="dgrid"><button data-l="R">R</button><button data-l="N">N</button><button data-l="E">E</button><button data-l="M">M</button></div><div class="dgrid"><button data-k="dn">− нижче</button><button data-k="up">+ вище</button><button data-k="es">Es</button><button data-k="ret" title="Утримати пелюстку +">Повернути авто</button></div><div class="dgrid"><button data-k="tl">⇦</button><button data-k="tr">⇨</button><button data-k="beam">Фари</button><button data-k="haz">Аварійка</button></div><div class="dgrid big"><button data-h="brk">Гальмо ↓</button><button data-h="gas">Газ ↑</button></div><p class="mut">З клавіатури: ↑ газ, ↓ гальмо, Z нижче, X вище. Модель руху спрощена.</p>`);
+    const act = {key: () => setKey(SIM.ign + 1), off: () => setKey(0), belt: () => { SIM.belt = SIM.belt ? 0 : 1; }, hb: () => { SIM.hb = SIM.hb ? 0 : 1; }, dn: () => shiftReq(-1), up: () => shiftReq(1), es: setEs, ret: () => { if(SIM.lever === 'E' && SIM.tmp){ SIM.tmp = 0; say(tr('Повернулись до') + ' ' + (SIM.es ? 'Es' : 'E')); } }, tl: () => { SIM.tl = SIM.tl < 0 ? 0 : -1; }, tr: () => { SIM.tl = SIM.tl > 0 ? 0 : 1; }, beam: () => { SIM.beam = (SIM.beam + 1) % 3; say(tr(['Світло вимкнено', 'Ближнє світло', 'Дальнє світло'][SIM.beam])); }, haz: () => { SIM.haz = SIM.haz ? 0 : 1; }};
     w.querySelectorAll('[data-k]').forEach(b => b.onclick = () => act[b.dataset.k]()); w.querySelectorAll('[data-l]').forEach(b => b.onclick = () => setLever(b.dataset.l));
     w.querySelectorAll('[data-h]').forEach(b => { const k = b.dataset.h; b.onpointerdown = e => { b.setPointerCapture(e.pointerId); SIM[k] = k === 'gas' ? 0.6 : 0.6; }; b.onpointerup = b.onpointercancel = () => { SIM[k] = 0; }; }); }
 }
@@ -2792,11 +2814,12 @@ Object.assign(BAY, CTL.anchors, {stalkL: CTL.stalks[0], stalkR: CTL.stalks[1], p
 const tol = document.getElementById('tol'); let tolList = SCN;
 const markJob = () => tol.querySelectorAll('button').forEach((b, i) => b.setAttribute('aria-pressed', svc.on && svc.steps === tolList[i].steps));
 function tolRender(list){ tolList = list; const tour = list === TSCN;
-  tol.innerHTML = `<h3>${tour ? 'Салон і керування' : 'Технічне обслуговування'}</h3>` + list.map((q, i) => `${q.grp ? `<h4>${q.grp}</h4>` : ''}<button data-i="${i}" aria-pressed="false"><i>${q.ic}</i><span>${q.n}<small>${q.d} · ${q.steps.length} кроків${q.lift ? ' · підйомник' : ''}</small></span></button>`).join('') + (tour ? '<p>Тур показує, що робити водієві, а панель приладів і важіль рухаються разом із показом. Рух — спрощена імітація, цифри орієнтовні.</p>' : '<p>Оберіть роботу: модель покаже її крок за кроком. Модель можна обертати й наближати на будь-якому кроці.</p>'); markJob(); }
+  tol.innerHTML = `<h3>${tr(tour ? 'Салон і керування' : 'Технічне обслуговування')}</h3>` + list.map((q, i) => `${q.grp ? `<h4>${tr(q.grp)}</h4>` : ''}<button data-i="${i}" aria-pressed="false"><i>${q.ic}</i><span>${tr(q.n)}<small>${tr(q.d)} · ${q.steps.length} ${tr('кроків')}${q.lift ? ' · ' + tr('підйомник') : ''}</small></span></button>`).join('') + tr(tour ? '<p>Тур показує, що робити водієві, а панель приладів і важіль рухаються разом із показом. Рух — спрощена імітація, цифри орієнтовні.</p>' : '<p>Оберіть роботу: модель покаже її крок за кроком. Модель можна обертати й наближати на будь-якому кроці.</p>'); markJob(); }
 tolRender(SCN);
+addEventListener('langchange3d', () => { tolRender(tolList); if(svc.on) showStep(svc.i); });
 tol.onclick = ev => { const b = ev.target.closest('button'); if(!b) return; const q = tolList[+b.dataset.i], same = svc.on && svc.steps === q.steps; if(svc.on) svcExit(); if(!same) svcStart(q.steps, q.title); else playSet(false); play.idx = +b.dataset.i; markJob(); };
 addEventListener('v3dmode', ev => { if(ev.detail !== play.mode){ stopDemo(); playSet(false); Object.assign(play, {mode: ev.detail, idx: 0, key: null, i3: -1, t: 0, hold: false}); }
-  const m = ev.detail, list = m === 'tour' ? TSCN : m === 'to' ? SCN : null; if(!list){ if(svc.on) svcExit(); } else { if(svc.on && tolList !== list) svcExit(); if(tolList !== list) tolRender(list); if(!svc.on){ stopDemo(); reset(); st.textContent = IDLE_TXT; } } markJob(); });
+  const m = ev.detail, list = m === 'tour' ? TSCN : m === 'to' ? SCN : null; if(!list){ if(svc.on) svcExit(); } else { if(svc.on && tolList !== list) svcExit(); if(tolList !== list) tolRender(list); if(!svc.on){ stopDemo(); reset(); ui(st, IDLE_TXT); } } markJob(); });
 
 // links from the "Діагностика" page: open a job, a tour, a manual page, the owner's manual or the catalogue in its own tab
 addEventListener('message', ev => { const d = ev.data, q = s => document.querySelector(s); if(ev.source !== q('#diag iframe').contentWindow || !d || !d.garage) return;
@@ -2834,7 +2857,7 @@ function tick(){
     carRoot.position.z = z;
     for(const w of wheels) w.rotation.z -= (-dz) / TR; for(const b of brakes) b.disc.rotation.z = wheels[0].rotation.z;
     controls.target.lerp(new THREE.Vector3(0, 0.78, Math.max(z, -18)), 0.04);
-    if(z < -170){ carRoot.visible = false; st.textContent = 'Машина поїхала вдалечінь · ↺ Скинути'; driveT = -2; }
+    if(z < -170){ carRoot.visible = false; ui(st, 'Машина поїхала вдалечінь · ↺ Скинути'); driveT = -2; }
   }
   { const n = Math.max(1, Math.ceil(dt / 0.04)); for(let i = 0; i < n; i++) simTick(dt / n); } svcTick(dt);
   controls.update();

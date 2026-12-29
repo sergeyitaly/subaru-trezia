@@ -4,6 +4,10 @@
 
 **Відкрити сайт: https://sergeyitaly.github.io/subaru-trezia/**
 
+Сайт має дві мови: українську й англійську. Перемикач у правому верхньому куті.
+
+> **In English:** an interactive 3D guide to maintenance, repair and diagnostics of the Subaru Trezia 1.4D (the same car as the Toyota Verso-S: 1ND-TV diesel, 6-speed MMT gearbox). [Open the site in English](https://sergeyitaly.github.io/subaru-trezia/?lang=en). Unofficial project, not connected with Toyota or Subaru; check safety-critical work against the official Toyota manual.
+
 Працює в браузері комп'ютера й телефона, встановлювати нічого не треба. Для 3D потрібен інтернет.
 
 ## Що є на сайті
@@ -26,7 +30,8 @@
 |---|---|
 | `docs/` | готовий сайт для GitHub Pages; збирається скриптом, руками не правити |
 | `index.html` | джерело сайту з 3D-моделлю й роботами; містить і вкладки, які працюють лише з локальними матеріалами |
-| `docs-src/diagnostics/` | джерела довідника й бази кодів |
+| `docs-src/diagnostics/` | джерела довідника й бази кодів; `en/` — англійські сторінки |
+| `docs-src/i18n/`, `i18n/` | англійські тексти: джерело і зібраний словник |
 | `car.json` | опис виконання авто |
 | `.claude/skills/toyota-manual-builder/` | скіл для Claude Code, який допомагає зробити такий посібник для іншої моделі Toyota |
 

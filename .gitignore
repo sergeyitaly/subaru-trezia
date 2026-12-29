@@ -3,6 +3,7 @@
 !/.gitignore
 !/README.md
 !/index.html
+!/i18n/
 !/car.json
 !/docs/
 !/docs-src/
@@ -14,5 +15,7 @@
 # repair history of the owner's car
 journal.md
 own.json
+# session logs that hooks may drop into subfolders
+/docs-src/**/.claude/
 __pycache__/
 .DS_Store

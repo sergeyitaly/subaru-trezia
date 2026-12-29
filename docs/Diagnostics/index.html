@@ -53,13 +53,16 @@ a{color:var(--link)}p{margin:8px 0}ul,ol{margin:8px 0;padding-left:24px}li{margi
 <script src="data.js"></script>
 <script>
 'use strict';
-const D = window.DIAG, $ = id => document.getElementById(id);
+const $ = id => document.getElementById(id);
+// language: Ukrainian text in this file is the key; the code base comes in both languages from data.js
+let LANG = 'uk', D = window.DIAG;
+const EN = {"Діагностика": "Diagnostics", "Розділи діагностики": "Diagnostics sections", "Пошук коду": "Code search", "Який сканер для чого": "Which scan tool", "Журнал авто": "Car log", "Ознаки": "Symptoms", "Лампи": "Warning lamps", "Норми": "Specifications", "Після заміни": "After replacement", "Коди з мануала": "Codes from the manual", "Чого бракує": "What is missing", "Джерела": "Sources", "Ремонтний мануал": "Repair manual", "Посібник власника": "Owner's manual", "Каталог деталей": "Parts catalogue", "Робота ТО в 3D": "Service job in 3D", "3D-тур": "3D tour", "Довідник": "Reference", "Їхати можна, ремонт не терміновий": "You can drive, the repair is not urgent", "Обережно: без навантаження, до ремонту": "With care: no heavy load until repaired", "Не їхати, доки причину не перевірено": "Do not drive until the cause has been checked", "практика, не мануал Toyota": "general practice, not the Toyota manual", "за мануалом цього авто": "from the manual of this car", "за ремонтом цього авто і практикою": "from repairs of this car and general practice", "за таблицею MMT, спільною для 5 і 6 ступенів": "from the MMT table shared by 5 and 6 speeds", "Код не для цього авто": "This code is not for this car", "Коли з'являється.": "When it appears.", "Код блимання лампи:": "Lamp flash code:", "На цьому авто.": "On this car.", "Безпека.": "Safety.", "Можливі причини": "Possible causes", "Що перевірити": "What to check", "Значення коду:": "Meaning of the code from:", "двигун і трансмісія": "engine and transmission", "ходова: гальма, кермо": "chassis: brakes, steering", "кузов, щиток, подушки, клімат": "body, cluster, airbags, climate control", "зв'язок між блоками": "communication between units", "подача пального, повітря, вихлоп": "fuel, air, exhaust", "подача пального й повітря": "fuel and air metering", "подача пального, форсунки": "fuel supply, injectors", "пропуски запалювання, свічки": "misfire, glow plugs", "система вихлопу: EGR, фільтр": "exhaust system: EGR, filter", "швидкість, холостий хід, живлення": "speed, idle, power supply", "блок керування та його виходи": "control unit and its outputs", "коробка передач": "gearbox", "Цього коду в базі немає": "This code is not in the base", "Що видно із самого коду:": "What the code itself tells:", "група": "group", "Код виробника: загальне значення з інтернету може не підійти, потрібен опис саме Toyota.": "Manufacturer code: a general meaning from the internet may not fit, you need the description by Toyota.", "Код стандартний або зарезервований.": "The code is standard or reserved.", "Що робити": "What to do", "Перевірити, чи вибрано в сканері правильні модель, двигун і коробку.": "Check that the right model, engine and gearbox are selected in the scan tool.", "Записати freeze frame, стерти код, повторити умови. Не повернувся — шукати слабкий контакт.": "Record the freeze frame, clear the code, repeat the conditions. If it does not return, look for a poor contact.", "Перевірити АКБ, клеми, запобіжники, роз'єм названої деталі.": "Check the battery, terminals, fuses and the connector of the named part.", "Подивитися опис коду в самому сканері: Techstream показує офіційну назву.": "Look at the description in the scan tool itself: Techstream shows the official name.", "Близькі коди:": "Similar codes:", "З чого почати": "Where to start", "Порядок: живлення, потім зв'язок (U), потім решта. Перший код часто тягне за собою інші.": "Order: power supply, then communication (U), then the rest. The first code often brings the others with it.", "P252F разом із P2463: спершу P252F (олива), так каже мануал.": "P252F together with P2463: P252F (oil) first, as the manual says.", "Знайдено:": "Found:", "Нічого не знайдено. Код має літеру P, C, B або U і чотири знаки, наприклад P0810.": "Nothing found. A code has the letter P, C, B or U and four characters, for example P0810.", "Можна ввести кілька кодів через кому, частину коду або слово: «EGR», «форсунка», «зчеплення».": "You can enter several codes separated by commas, part of a code, or a word: \"EGR\", \"injector\", \"clutch\".", "Усі коди за системами": "All codes by system", "Код несправності": "Trouble code", "Наприклад, P0810": "For example, P0810", "Знайти": "Search"};
+const tr = s => LANG === 'en' ? EN[s] ?? s : s;
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
 const MENU = [['', 'Пошук коду'], ['techstream.md', 'Techstream'], ['ap200.md', 'Autel AP200'], ['scan-tools.md', 'Який сканер для чого'], ['journal.md', 'Журнал авто'], ['symptoms.md', 'Ознаки'], ['warning-lamps.md', 'Лампи'], ['parameters.md', 'Норми'], ['after-replacement.md', 'Після заміни'], ['dtc.md', 'Коди з мануала'], ['missing.md', 'Чого бракує'], ['sources-and-gaps.md', 'Джерела']].filter(m => !m[0] || D.docs[m[0]]);
 const LET = {'Р': 'P', 'С': 'C', 'В': 'B', 'У': 'U', 'А': 'A', 'Е': 'E', 'П': 'P', 'Б': 'B', 'Ц': 'C', 'Д': 'D', 'Ф': 'F'};
 const CODE = /[PCBU][0-3O][0-9A-FO]{3}(?![0-9A-Z])/g;
-const byCode = {};
-for(const r of D.codes) (byCode[r.c.slice(0, 5)] ||= []).push(r);
+let byCode = {};
 
 // "р 0087", "P0087-00", "B1630/23", several codes in one line -> list of clean codes
 function parse(q){
@@ -69,36 +72,36 @@ function parse(q){
 const KIND = {rm: 'Ремонтний мануал', om: 'Посібник власника', cat: 'Каталог деталей', to: 'Робота ТО в 3D', tour: '3D-тур', doc: 'Довідник'};
 function linkHtml(tok){
   const l = D.links[tok]; if(!l) return '';
-  if(l.off) return `<span><small>${KIND[l.k]}</small>${esc(l.t)}</span>`;      // public copy: the source itself is not published
+  if(l.off) return `<span><small>${tr(KIND[l.k])}</small>${esc(l.t)}</span>`;      // public copy: the source itself is not published
   const href = l.href || (l.k === 'doc' ? '#doc=' + l.v : '#');
-  return `<a href="${esc(href)}" data-k="${l.k}" data-v="${esc(l.v || l.href)}"><small>${KIND[l.k]}</small>${esc(l.t)}</a>`;
+  return `<a href="${esc(href)}" data-k="${l.k}" data-v="${esc(l.v || l.href)}"><small>${tr(KIND[l.k])}</small>${esc(l.t)}</a>`;
 }
 const DRIVE = {ok: ['d-ok', 'Їхати можна, ремонт не терміновий'], care: ['d-care', 'Обережно: без навантаження, до ремонту'], stop: ['d-stop', 'Не їхати, доки причину не перевірено']};
 const ORDER = ['to', 'tour', 'rm', 'doc', 'om', 'cat'];
 function card(r){
   const g = D.groups[r.g], causes = r.causes || g.causes, check = r.check || g.check, cs = r.cs || 'p', dr = DRIVE[r.drive || g.drive];
   const links = [...(r.links || g.links || [])].sort((a, b) => ORDER.indexOf(a.split(':')[0]) - ORDER.indexOf(b.split(':')[0]));
-  const from = {p: 'практика, не мануал Toyota', rm: 'за мануалом цього авто', own: 'за ремонтом цього авто і практикою', l3: 'за таблицею MMT, спільною для 5 і 6 ступенів'}[cs];
-  const checkFrom = r.cs === 'rm' ? 'за мануалом цього авто' : 'практика, не мануал Toyota';
+  const from = {p: tr('практика, не мануал Toyota'), rm: tr('за мануалом цього авто'), own: tr('за ремонтом цього авто і практикою'), l3: tr('за таблицею MMT, спільною для 5 і 6 ступенів')}[cs];
+  const checkFrom = r.cs === 'rm' ? tr('за мануалом цього авто') : tr('практика, не мануал Toyota');
   const src = r.s.map(k => { const [t, u] = D.sources[k]; return u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>` : esc(t); }).join('; ');
   return `<article class="card"><header><b>${r.c}</b><h2>${esc(r.t)}</h2><span class="sys">${esc(g.sys)}</span></header>
-    ${r.fit === 'no' ? '<p class="drive d-care">Код не для цього авто</p>' : `<p class="drive ${dr[0]}">${dr[1]}</p>`}
-    ${r.cond ? `<p><b>Коли з'являється.</b> ${esc(r.cond)}</p>` : ''}${r.flash ? `<p class="mut">Код блимання лампи: ${esc(r.flash)}</p>` : ''}
-    ${r.own ? `<p class="note"><b>На цьому авто.</b> ${esc(r.own)}</p>` : ''}${r.note ? `<p class="note">${esc(r.note)}</p>` : ''}${r.tip || g.tip ? `<p class="note"><b>Безпека.</b> ${esc(r.tip || g.tip)}</p>` : ''}
-    <div class="cols"><div><h3>Можливі причини<small>${r.causes || !(cs === 'rm' && r.check && !r.causes && r.g !== 'srss') ? from : 'практика, не мануал Toyota'}</small></h3><ol>${causes.map(x => `<li>${esc(x)}</li>`).join('')}</ol></div>
-    <div><h3>Що перевірити<small>${checkFrom}</small></h3><ol>${check.map(x => `<li>${esc(x)}</li>`).join('')}</ol></div></div>
+    ${r.fit === 'no' ? `<p class="drive d-care">${tr('Код не для цього авто')}</p>` : `<p class="drive ${dr[0]}">${tr(dr[1])}</p>`}
+    ${r.cond ? `<p><b>${tr('Коли з\'являється.')}</b> ${esc(r.cond)}</p>` : ''}${r.flash ? `<p class="mut">${tr('Код блимання лампи:')} ${esc(r.flash)}</p>` : ''}
+    ${r.own ? `<p class="note"><b>${tr('На цьому авто.')}</b> ${esc(r.own)}</p>` : ''}${r.note ? `<p class="note">${esc(r.note)}</p>` : ''}${r.tip || g.tip ? `<p class="note"><b>${tr('Безпека.')}</b> ${esc(r.tip || g.tip)}</p>` : ''}
+    <div class="cols"><div><h3>${tr('Можливі причини')}<small>${r.causes || !(cs === 'rm' && r.check && !r.causes && r.g !== 'srss') ? from : tr('практика, не мануал Toyota')}</small></h3><ol>${causes.map(x => `<li>${esc(x)}</li>`).join('')}</ol></div>
+    <div><h3>${tr('Що перевірити')}<small>${checkFrom}</small></h3><ol>${check.map(x => `<li>${esc(x)}</li>`).join('')}</ol></div></div>
     ${links.length ? `<div class="links">${links.map(linkHtml).join('')}</div>` : ''}
-    <p class="src">Значення коду: ${src}.</p></article>`;
+    <p class="src">${tr('Значення коду:')} ${src}.</p></article>`;
 }
-const SYS = {P: 'двигун і трансмісія', C: 'ходова: гальма, кермо', B: 'кузов, щиток, подушки, клімат', U: "зв'язок між блоками"};
+const SYS = {P: 'двигун і трансмісія', C: 'ходова: гальма, кермо', B: 'кузов, щиток, подушки, клімат', U: 'зв\'язок між блоками'};
 const PSUB = {0: 'подача пального, повітря, вихлоп', 1: 'подача пального й повітря', 2: 'подача пального, форсунки', 3: 'пропуски запалювання, свічки', 4: 'система вихлопу: EGR, фільтр', 5: 'швидкість, холостий хід, живлення', 6: 'блок керування та його виходи', 7: 'коробка передач', 8: 'коробка передач', 9: 'коробка передач'};
 function unknown(code){
   const own = code[1] === '1' || (code[0] !== 'P' && code[1] !== '0'), sub = code[0] === 'P' && code[1] === '0' ? PSUB[code[2]] : '';
   const near = Object.keys(byCode).filter(k => k.slice(0, 4) === code.slice(0, 4)).slice(0, 8);
-  return `<article class="card"><header><b>${code}</b><h2>Цього коду в базі немає</h2></header>
-    <p>Що видно із самого коду: <b>${SYS[code[0]]}</b>${sub ? `, група «${sub}»` : ''}. ${own ? 'Код виробника: загальне значення з інтернету може не підійти, потрібен опис саме Toyota.' : 'Код стандартний або зарезервований.'}</p>
-    <h3>Що робити</h3><ol><li>Перевірити, чи вибрано в сканері правильні модель, двигун і коробку.</li><li>Записати freeze frame, стерти код, повторити умови. Не повернувся — шукати слабкий контакт.</li><li>Перевірити АКБ, клеми, запобіжники, роз'єм названої деталі.</li><li>Подивитися опис коду в самому сканері: Techstream показує офіційну назву.</li></ol>
-    ${near.length ? `<p>Близькі коди: ${near.map(codeBtn).join(', ')}</p>` : ''}</article>`;
+  return `<article class="card"><header><b>${code}</b><h2>${tr('Цього коду в базі немає')}</h2></header>
+    <p>${tr('Що видно із самого коду:')} <b>${tr(SYS[code[0]])}</b>${sub ? `, ${tr('група')} «${tr(sub)}»` : ''}. ${own ? tr('Код виробника: загальне значення з інтернету може не підійти, потрібен опис саме Toyota.') : tr('Код стандартний або зарезервований.')}</p>
+    <h3>${tr('Що робити')}</h3><ol><li>${tr('Перевірити, чи вибрано в сканері правильні модель, двигун і коробку.')}</li><li>${tr('Записати freeze frame, стерти код, повторити умови. Не повернувся — шукати слабкий контакт.')}</li><li>${tr('Перевірити АКБ, клеми, запобіжники, роз\'єм названої деталі.')}</li><li>${tr('Подивитися опис коду в самому сканері: Techstream показує офіційну назву.')}</li></ol>
+    ${near.length ? `<p>${tr('Близькі коди:')} ${near.map(codeBtn).join(', ')}</p>` : ''}</article>`;
 }
 const codeBtn = c => `<button class="lk" data-code="${c}">${c}</button>`;
 const rows = list => `<table class="list">${list.map(r => `<tr><td>${codeBtn(r.c)}</td><td>${esc(r.t)}<br><span class="mut">${esc(D.groups[r.g].sys)}</span></td></tr>`).join('')}</table>`;
@@ -112,7 +115,7 @@ function search(q){
     let head = '';
     if(codes.length > 1){
       codes.sort((a, b) => prio(a) - prio(b));
-      head = `<div class="card"><h2 style="margin-top:0">З чого почати</h2><p>Порядок: живлення, потім зв'язок (U), потім решта. Перший код часто тягне за собою інші.</p><p>${codes.map(codeBtn).join(' → ')}</p>${codes.includes('P252F') && codes.includes('P2463') ? '<p class="note">P252F разом із P2463: спершу P252F (олива), так каже мануал.</p>' : ''}</div>`;
+      head = `<div class="card"><h2 style="margin-top:0">${tr('З чого почати')}</h2><p>${tr('Порядок: живлення, потім зв\'язок (U), потім решта. Перший код часто тягне за собою інші.')}</p><p>${codes.map(codeBtn).join(' → ')}</p>${codes.includes('P252F') && codes.includes('P2463') ? `<p class="note">${tr('P252F разом із P2463: спершу P252F (олива), так каже мануал.')}</p>` : ''}</div>`;
     }
     out.innerHTML = head + codes.map(c => (byCode[c] || []).map(card).join('') || unknown(c)).join('');
     return;
@@ -123,14 +126,14 @@ function search(q){
   else if(/^[PCBU][0-9A-F]{0,3}$/.test(part)) list = D.codes.filter(r => r.c.startsWith(part));
   else if(/^\d{2}$|^A2$/.test(part)) list = D.codes.filter(r => r.c.endsWith('/' + part) || (r.flash || '').match(/[0-9A-Z]+/g)?.includes(part));
   if(!list.length && low.length > 2) list = D.codes.filter(r => (r.t + ' ' + D.groups[r.g].sys + ' ' + (r.causes || D.groups[r.g].causes).join(' ')).toLowerCase().includes(low));
-  out.innerHTML = list.length ? `<p class="mut">Знайдено: ${list.length}</p>${rows(list.slice(0, 150))}` : `<p>Нічого не знайдено. Код має літеру P, C, B або U і чотири знаки, наприклад P0810.</p>`;
+  out.innerHTML = list.length ? `<p class="mut">${tr('Знайдено:')} ${list.length}</p>${rows(list.slice(0, 150))}` : `<p>${tr('Нічого не знайдено. Код має літеру P, C, B або U і чотири знаки, наприклад P0810.')}</p>`;
 }
 function intro(){
   const by = {}; for(const r of D.codes) if(r.fit !== 'no') (by[D.groups[r.g].sys] ||= []).push(r);
-  return `<p class="mut">Можна ввести кілька кодів через кому, частину коду або слово: «EGR», «форсунка», «зчеплення».</p><h2>Усі коди за системами</h2>` + Object.entries(by).map(([s, l]) => `<details class="card"><summary><b>${esc(s)}</b> <span class="mut">· ${l.length}</span></summary>${rows(l)}</details>`).join('');
+  return `<p class="mut">${tr('Можна ввести кілька кодів через кому, частину коду або слово: «EGR», «форсунка», «зчеплення».')}</p><h2>${tr('Усі коди за системами')}</h2>` + Object.entries(by).map(([s, l]) => `<details class="card"><summary><b>${esc(s)}</b> <span class="mut">· ${l.length}</span></summary>${rows(l)}</details>`).join('');
 }
 function showSearch(q){
-  $('main').innerHTML = `<h1>Код несправності</h1><form class="search" id="f"><input id="q" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Код несправності" placeholder="Наприклад, P0810"><button>Знайти</button></form><div id="out" aria-live="polite"></div>`;
+  $('main').innerHTML = `<h1>${tr('Код несправності')}</h1><form class="search" id="f"><input id="q" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="${tr('Код несправності')}" placeholder="${tr('Наприклад, P0810')}"><button>${tr('Знайти')}</button></form><div id="out" aria-live="polite"></div>`;
   $('q').value = q; search(q);
   $('q').addEventListener('input', e => search(e.target.value));
   $('f').addEventListener('submit', e => { e.preventDefault(); location.hash = $('q').value.trim() ? 'q=' + encodeURIComponent($('q').value.trim()) : ''; search($('q').value); });
@@ -175,7 +178,7 @@ function md(src){
 }
 function route(){
   const h = decodeURIComponent(location.hash.slice(1)), doc = h.startsWith('doc=') && D.docs[h.slice(4)] ? h.slice(4) : '';
-  $('menu').innerHTML = MENU.map(([f, t]) => `<button data-doc="${f}" aria-current="${f === doc}">${t}</button>`).join('');
+  $('menu').innerHTML = MENU.map(([f, t]) => `<button data-doc="${f}" aria-current="${f === doc}">${tr(t)}</button>`).join('');
   $('menu').querySelector('[aria-current="true"]').scrollIntoView({block: 'nearest', inline: 'center'});
   if(doc) $('main').innerHTML = `<div class="doc">${md(D.docs[doc])}</div>`; else showSearch(h.startsWith('q=') ? h.slice(2) : '');
   scrollTo(0, 0);
@@ -189,7 +192,15 @@ document.addEventListener('click', e => {
   if(parent !== window && !e.metaKey && !e.ctrlKey){ e.preventDefault(); parent.postMessage({garage: a.dataset.k, v: a.dataset.v.replace(/^\.\.\//, '')}, '*'); }   // the site opens its own tab
   else if(a.dataset.k === 'to' || a.dataset.k === 'tour'){ e.preventDefault(); location.href = '../index.html'; }
 });
-route();
+function setLang(l){
+  LANG = l === 'en' && window.DIAG_EN ? 'en' : 'uk'; D = LANG === 'en' ? window.DIAG_EN : window.DIAG;
+  byCode = {}; for(const r of D.codes) (byCode[r.c.slice(0, 5)] ||= []).push(r);
+  document.documentElement.lang = LANG; document.title = tr('Діагностика'); $('menu').setAttribute('aria-label', tr('Розділи діагностики'));
+  route();
+}
+addEventListener('message', e => { if(e.source === parent && e.data && e.data.lang) setLang(e.data.lang); });      // the site has switched
+let first = ''; try{ first = new URLSearchParams(location.search).get('lang') || localStorage.getItem('lang') || ''; }catch(e){}
+setLang(first);
 </script>
 </body>
 </html>

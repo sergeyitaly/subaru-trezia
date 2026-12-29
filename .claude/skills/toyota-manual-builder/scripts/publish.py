@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Make a public copy of the guide for GitHub Pages: own work only, no saved Toyota material, no personal data.
 Usage: python3 -I publish.py <project_dir> [--out docs] [--with-journal]
-Copied: index.html without the catalogue, order list and manual tabs; the "Diagnostics" page.
+Copied: index.html without the catalogue, order list and manual tabs; i18n/; the "Diagnostics" page.
 Left out: saved manual, catalogue, owner's manual, TechDoc, price server, keys, journal.md and notes from own.json.
 Links to left-out pages become plain text, so part, page and code numbers stay readable.
 Stops with exit code 1 when the result holds a VIN, an email, a local path, a key or a link to a missing file.
@@ -34,9 +34,12 @@ for t in TABS:
     s, m = re.subn(rf'[ \t]*<section id="{t}">.*?</section>\n?', '', s)
     assert n == m, f'tab {t}: {n} buttons, {m} sections'
 open(f'{OUT}/index.html', 'w', encoding='utf-8').write(s)
+if os.path.exists(f'{P}/i18n'):
+    shutil.copytree(f'{P}/i18n', f'{OUT}/i18n', ignore=shutil.ignore_patterns('.*'))
 
 if os.path.exists(f'{P}/Diagnostics/data.js'):
-    raw = open(f'{P}/Diagnostics/data.js', encoding='utf-8').read()
+    out = open(f'{OUT}/Diagnostics/data.js', 'w', encoding='utf-8')
+for raw in open(f'{P}/Diagnostics/data.js', encoding='utf-8') if os.path.exists(f'{P}/Diagnostics/data.js') else ():   # one line per language
     d = json.loads(raw[raw.index('{'):raw.rindex('}') + 1])
     d['docs'].pop('README.md', None)              # instructions for the agent, not a page of the site
     if not a.with_journal:
@@ -49,7 +52,9 @@ if os.path.exists(f'{P}/Diagnostics/data.js'):
         if 'links' in x:
             x['links'] = [t for t in x['links'] if t not in gone]
     d['docs'] = {n: re.sub(rf"\[([^\]]+)\]\(\.\./(?:{'|'.join(map(re.escape, PRIVATE))})/[^)]*\)", r'\1', t) for n, t in d['docs'].items()}
-    open(f'{OUT}/Diagnostics/data.js', 'w', encoding='utf-8').write('window.DIAG = ' + json.dumps(d, ensure_ascii=False).replace('</', '<\\/') + ';\n')
+    out.write(raw[:raw.index('{')] + json.dumps(d, ensure_ascii=False).replace('</', '<\\/') + ';\n')
+if os.path.exists(f'{OUT}/Diagnostics/data.js'):
+    out.close()
     shutil.copyfile(f'{P}/Diagnostics/index.html', f'{OUT}/Diagnostics/index.html')
 
 BAD = {'VIN': r'(?<![A-Za-z0-9])(?=[A-HJ-NPR-Z]*\d)[A-HJ-NPR-Z0-9]{11}\d{6}(?![A-Za-z0-9])', 'email': r'[\w.+-]+@[\w-]+\.[a-z]{2,}(?![\w/])',

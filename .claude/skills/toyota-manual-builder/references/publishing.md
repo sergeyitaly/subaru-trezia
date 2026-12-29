@@ -7,7 +7,7 @@ Only when the user asks. A public push cannot be taken back: copies and history 
 | Public | Stays on the owner's computer |
 |---|---|
 | `docs/` made by `publish.py`: 3D car, jobs, tour, fault code search | saved manual, `EPC/`, `OwnersManual/`, `TechDoc/`: material of Toyota and other sites |
-| `index.html`, `car.json`, `docs-src/`, this skill | `.api_keys`, scan reports and screenshots (VIN, email, device serial) |
+| `index.html`, `i18n/`, `car.json`, `docs-src/`, this skill | `.api_keys`, scan reports and screenshots (VIN, email, device serial) |
 | `README.md`, `.gitignore` | `journal.md`, `own.json`: repair history of the car; `.claude/` settings, logs, other skills |
 
 Ask before `--with-journal`. History of this one car belongs in `journal.md` and `own.json`, never in `codes.json` or other documents: those are public.
@@ -15,6 +15,7 @@ Ask before `--with-journal`. History of this one car belongs in `journal.md` and
 ## Steps
 
 ```bash
+python3 -I <skill>/scripts/i18n.py "$PROJECT"           # only if the site has a second language
 python3 -I <skill>/scripts/build_docs.py docs-src/diagnostics "$PROJECT"
 python3 -I <skill>/scripts/publish.py "$PROJECT"        # writes docs/, exit 1 on VIN, email, local path, key, dead link
 python3 -m http.server 8790 --bind 127.0.0.1 -d docs    # look at every tab, stop it afterwards

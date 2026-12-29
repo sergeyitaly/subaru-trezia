@@ -38,7 +38,8 @@ Show the user a working result after every stage. Do not build everything and re
 | 7 | Cabin tour | end of [scenarios.md](references/scenarios.md) | each lamp and button matches the owner's manual |
 | 8 | Diagnostics | [diagnostics.md](references/diagnostics.md) | `check_diag.py` clean; code search opens every link type |
 | 9 | Final check | below | all green, report written |
-| 10 | Publish (only if the user asks) | [publishing.md](references/publishing.md), `publish.py` | `publish.py` says ready; live site opened and checked |
+| 10 | Second language (if asked) | [localization.md](references/localization.md), `i18n.py` | nothing left in `I18N.miss`; source language unchanged |
+| 11 | Publish (only if the user asks) | [publishing.md](references/publishing.md), `publish.py` | `publish.py` says ready; live site opened and checked |
 
 How to collect the material, with a tool for each source: [references/collecting.md](references/collecting.md). Formats and rules for stages 2-5: [references/data.md](references/data.md).
 
