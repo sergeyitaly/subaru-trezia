@@ -23,7 +23,7 @@ Different gearboxes share words. "6-speed" may be a manual or a robotised one: c
 
 ## Repair manual
 
-1. List what an archive has: `http://web.archive.org/cdx/search/cdx?url=<host>/<path>*&fl=timestamp,original,mimetype,statuscode&filter=statuscode:200`. Save the output to a file.
+1. List what an archive has with `archive_index.py` (see [collecting.md](collecting.md)).
 2. `python3 -I fetch_rm.py <project> <cdx_file> <id prefixes>`. It is slow on purpose, resumable, and sorts pages by the publication id inside the page, so pages of other models land in `_other/`.
 3. `build_index.py`. Tell the user how many pages exist and which systems are absent. Expect gaps: in the reference project about 110 pages survived, with **no** suspension, hub, glow-plug or injector procedures, and no illustrations at all.
 4. Pictures: check the archive once per path. If they were never saved, say so and use catalogue drawings instead.
@@ -32,7 +32,7 @@ Pages of the petrol engine look just like the diesel ones. `foreign_engines` kee
 
 ## Parts catalogue
 
-Collect section by section, as the work needs it: service parts first, then the systems the user names. The user's own browser session is the normal way. Save three files in `EPC/`:
+Collect section by section, as the work needs it: service parts first, then the systems the user names. The user's own browser session is the normal way: `assets/collect_epc.js`, then `import_epc.py` ([collecting.md](collecting.md)). They fill three files in `EPC/`:
 
 ```json
 // _bundle.json: what a section page shows

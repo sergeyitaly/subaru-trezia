@@ -63,8 +63,12 @@ iframe{display:block;width:100%;height:100%;border:0;background:var(--bg)}
 nav{width:100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-right:8px}nav::-webkit-scrollbar{display:none}nav button{flex:none;padding:8px 12px;font-size:13.5px}
 .tol{right:12px;width:auto}.tol h3{padding-right:56px}.tol button{padding:7px 10px;font-size:14.5px}.tol button small{font-size:12px}.tip{right:72px}
 #play,#v3d.to #play,#v3d.to.svc-on #play,#v3d.to.playing #play{left:auto;right:14px;top:14px;transform:none;width:48px;height:48px}#play svg{width:48px;height:48px}
-.sv-n{position:sticky;bottom:-4px;margin-top:8px}.sv-n button{padding:11px}.sv-n button:first-child{background:#2a303b}.sv-n button:disabled{opacity:1;color:#8f98a8}.sv-h button{padding:6px 10px;margin:-6px -6px -6px 0}
+.sv-n{position:sticky;bottom:-10px;margin:8px -12px -10px;padding:8px 12px 10px;background:rgba(16,19,26,.9)}.sv-n button{padding:11px}.sv-n button:first-child{background:#2a303b}.sv-n button:disabled{opacity:1;color:#8f98a8}.sv-h button{padding:6px 10px;margin:-6px -6px -6px 0}
 .hud button{padding:9px 12px;font-size:14px}}
+@media (max-height:500px) and (min-width:641px) and (max-width:1000px){header{flex-wrap:nowrap;padding:3px 0 3px 10px;gap:10px}.brand small{display:none}nav{flex:1;min-width:0;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-right:8px}nav::-webkit-scrollbar{display:none}nav button{flex:none;padding:7px 11px}
+#v3d .svc,#v3d.to .svc{top:6px;right:6px;width:44%;max-height:calc(100% - 12px);padding:8px 12px}#v3d.svc-on .tol{display:none}#v3d.svc-on .drv{left:8px;bottom:8px;transform:none;width:calc(56% - 28px);padding:6px 12px}.drv .g b{font-size:24px}
+.sv-n{position:sticky;bottom:-8px;margin:8px -12px -8px;padding:6px 12px 8px;background:rgba(16,19,26,.9)}.sv-n button:first-child{background:#2a303b}.sv-n button:disabled{opacity:1;color:#8f98a8}.sv-h button{padding:6px 10px;margin:-6px -6px -6px 0}
+#play,#play svg{width:46px;height:46px}#v3d.to.svc-on #play,#v3d.to.playing #play{left:34px;top:8px}.tip{display:none}.hud{bottom:8px}.hud button{padding:7px 11px;font-size:13px}}
 .gh{flex:none;align-self:center;display:inline-flex;padding:6px 8px;border-radius:50%;color:inherit;opacity:.7}.gh:hover,.gh:focus-visible{opacity:1}
 </style>
 </head>
@@ -1877,7 +1881,8 @@ function playSet(on){
   if(!on){ play.rot = play.i3 === 0 && controls.autoRotate; if(play.rot) controls.autoRotate = false; controls.autoRotateSpeed = 1.2; } else if(play.rot && play.i3 === 0){ controls.autoRotate = true; controls.autoRotateSpeed = 6; }
 }
 // while playing, the side list is away: the picture is centred in the space left of the text panel
-function playView(){ const v = document.getElementById('v3d'), on = play.on && !!play.mode, w = v.clientWidth, h = v.clientHeight; v.classList.toggle('playing', on); if(on && w > 900) camera.setViewOffset(w, h, 198, 0, w, h); else if(w <= 640 && svc.on) camera.setViewOffset(w, h, 0, h * 0.2, w, h); else camera.clearViewOffset(); }   // phone: the part stays above the text panel
+const lowScreen = () => innerHeight <= 500 && innerWidth > 640 && innerWidth <= 1000;      // phone on its side
+function playView(){ const v = document.getElementById('v3d'), on = play.on && !!play.mode, w = v.clientWidth, h = v.clientHeight; v.classList.toggle('playing', on); if(lowScreen() && svc.on) camera.setViewOffset(w, h, w * 0.22, 0, w, h); else if(on && w > 900) camera.setViewOffset(w, h, 198, 0, w, h); else if(w <= 640 && svc.on) camera.setViewOffset(w, h, 0, h * 0.2, w, h); else camera.clearViewOffset(); }   // phone: the part stays above the text panel
 addEventListener('resize', () => playView());
 // how long a step stays: until its movement is over, then PAUSE seconds
 const PAUSE = 2;
@@ -2599,7 +2604,7 @@ function svcTick(dt){
   if(svc.labels && svc.labels.length){ const r = canvas.getBoundingClientRect();
     for(const L2 of svc.labels){ if(!L2.obj) continue; labelPos(L2.obj, tmpV); tmpV.project(camera);
       const vis = tmpV.z < 1 && Math.abs(tmpV.x) < 1.1 && Math.abs(tmpV.y) < 1.1; L2.el.style.display = vis ? 'block' : 'none';
-      const lx = (tmpV.x + 1) / 2 * r.width; if(vis && !L2.w) L2.w = L2.el.offsetWidth; const dx = clamp(lx + 14 + (L2.w || 0) - r.width, 0, Math.max(0, lx + 4)); L2.el.style.setProperty('--dx', dx + 'px');   // near the right edge the text moves left, the dot stays on the part
+      const lx = (tmpV.x + 1) / 2 * r.width; if(vis && !L2.w) L2.w = L2.el.offsetWidth; const dx = clamp(lx + 14 + (L2.w || 0) - (lowScreen() ? r.width * 0.55 : r.width), 0, Math.max(0, lx + 4)); L2.el.style.setProperty('--dx', dx + 'px');   // near the right edge the text moves left, the dot stays on the part
       L2.el.style.transform = `translate(${lx - dx}px, ${(1 - tmpV.y) / 2 * r.height}px)`; } }
 }
 // ---------- cabin tour: controls, warning lamps, driving with the robotised gearbox, initialisation ----------

@@ -30,8 +30,8 @@ Show the user a working result after every stage. Do not build everything and re
 | # | Stage | How | Done when |
 |---|---|---|---|
 | 1 | Identify the car | VIN/frame, `car.json` | dims, build date and foreign engines are filled in |
-| 2 | Repair manual | `fetch_rm.py`, `build_index.py` | index opens; user told what share was saved and that pictures may be missing |
-| 3 | Parts catalogue | collect needed sections, `resolve.py` | `none` and `unknown` rows reviewed, not ignored |
+| 2 | Repair manual | `archive_index.py`, `fetch_rm.py`, `build_index.py` | index opens; user told what share was saved and that pictures may be missing |
+| 3 | Parts catalogue | `collect_epc.js` in the owner's browser, `import_epc.py`, `resolve.py` | `none` and `unknown` rows reviewed, not ignored |
 | 4 | Torques, links, site | `torque.py`, `build_site.py`, `link_manual.py` | catalogue opens, manual and parts link to each other |
 | 5 | Owner's manual, fluids | user downloads the PDF; `specs_html`, `kits` | each figure has its page number |
 | 6 | 3D model and scenarios | [model-3d.md](references/model-3d.md), [scenarios.md](references/scenarios.md) | contact sheet of every job viewed |
@@ -40,7 +40,7 @@ Show the user a working result after every stage. Do not build everything and re
 | 9 | Final check | below | all green, report written |
 | 10 | Publish (only if the user asks) | [publishing.md](references/publishing.md), `publish.py` | `publish.py` says ready; live site opened and checked |
 
-Stages 2-5 in detail: [references/data.md](references/data.md).
+How to collect the material, with a tool for each source: [references/collecting.md](references/collecting.md). Formats and rules for stages 2-5: [references/data.md](references/data.md).
 
 Rebuild after any data change, in this order (all scripts are safe to rerun):
 
