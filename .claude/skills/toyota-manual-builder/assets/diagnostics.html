@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Діагностика</title>
+<style>
+:root{--bg:#f4f5f7;--panel:#fff;--fg:#1d2330;--mut:#5d687b;--line:#dfe3ea;--acc:#c8102e;--link:#1259b8;--soft:#eef1f5;--ok:#1d7a46;--care:#9a5b00;--stop:#c8102e;--mark:#fff0d6}
+@media (prefers-color-scheme:dark){:root{--bg:#11141a;--panel:#181c24;--fg:#e8ebf1;--mut:#9aa3b2;--line:#2a303b;--acc:#e2314d;--link:#8ec5ff;--soft:#1f242e;--ok:#5fcf90;--care:#ffc265;--stop:#ff7a8c;--mark:#3a2c12}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 -apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.wrap{display:grid;grid-template-columns:220px minmax(0,1fr);max-width:1180px;margin:0 auto;gap:28px;padding:20px 20px 60px}
+.menu{position:sticky;top:20px;align-self:start;display:flex;flex-direction:column;gap:2px}
+.menu button{text-align:left;border:0;background:none;color:var(--fg);font:inherit;font-size:15px;padding:9px 12px;border-radius:8px;cursor:pointer}
+.menu button:hover{background:var(--soft)}
+.menu button[aria-current="true"]{background:var(--acc);color:#fff}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--link);outline-offset:2px}
+h1{font-size:26px;line-height:1.25;margin:0 0 14px}h2{font-size:20px;margin:30px 0 8px}h3{font-size:17px;margin:20px 0 6px}
+a{color:var(--link)}p{margin:8px 0}ul,ol{margin:8px 0;padding-left:24px}li{margin:4px 0}
+.search{display:flex;gap:10px}
+.search input{flex:1;min-width:0;font:600 22px/1.2 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.5px;padding:13px 16px;border:2px solid var(--line);border-radius:12px;background:var(--panel);color:var(--fg)}
+.search input::placeholder{font:400 17px/1.2 -apple-system,"Segoe UI",Arial,sans-serif;letter-spacing:0;color:var(--mut)}
+.search button,.go{border:0;background:var(--acc);color:#fff;font:600 16px/1.2 inherit;font-family:inherit;border-radius:12px;padding:0 22px;cursor:pointer}
+.mut{color:var(--mut);font-size:14.5px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:16px 0}
+.card header{display:flex;gap:6px 14px;align-items:baseline;flex-wrap:wrap}
+.card header b{font:700 24px/1.2 ui-monospace,Menlo,Consolas,monospace}
+.card header h2{margin:0;font-size:19px;flex:1 1 260px}
+.sys{font-size:14px;color:var(--mut)}
+.drive{margin:10px 0;font-weight:600}.d-ok{color:var(--ok)}.d-care{color:var(--care)}.d-stop{color:var(--stop)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:6px 30px}
+.cols h3{margin:12px 0 2px}.cols small{display:block;color:var(--mut);font-weight:400;font-size:13.5px}
+.note{background:var(--mark);border-radius:9px;padding:9px 13px;margin:12px 0}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 6px}
+.links a,.links span{display:block;text-decoration:none;background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:15px}
+.links a:hover{border-color:var(--link)}.links small{display:block;color:var(--mut);font-size:13px}
+.src{font-size:13.5px;color:var(--mut);margin-top:12px}
+.list{width:100%;border-collapse:collapse}.list td{border-top:1px solid var(--line);padding:8px 6px;vertical-align:top}
+.list td:first-child{font:600 15px/1.5 ui-monospace,Menlo,Consolas,monospace;white-space:nowrap;width:1%}
+.lk{border:0;background:none;color:var(--link);font:inherit;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+.scroll{overflow-x:auto}.doc table{border-collapse:collapse;width:100%;margin:12px 0;font-size:15px;background:var(--panel)}
+.doc th,.doc td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}.doc th{background:var(--soft)}
+.doc code,.doc pre{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px;background:var(--soft);border-radius:5px;padding:1px 5px}.doc pre{padding:12px;overflow-x:auto}
+.doc blockquote{margin:12px 0;background:var(--mark);border-radius:9px;padding:6px 14px}
+@media (max-width:820px){.wrap{grid-template-columns:minmax(0,1fr);gap:14px;padding:12px 12px 40px}.menu{position:static;flex-direction:row;overflow-x:auto;scrollbar-width:none}.menu button{flex:none}.menu button{background:var(--soft);padding:7px 11px;font-size:14px}.cols{grid-template-columns:minmax(0,1fr)}.search input{font-size:19px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="menu" id="menu" aria-label="Розділи діагностики"></nav>
+  <main id="main"></main>
+</div>
+<script src="data.js"></script>
+<script>
+'use strict';
+const D = window.DIAG, $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+const MENU = [['', 'Пошук коду'], ['techstream.md', 'Techstream'], ['ap200.md', 'Autel AP200'], ['scan-tools.md', 'Який сканер для чого'], ['journal.md', 'Журнал авто'], ['symptoms.md', 'Ознаки'], ['warning-lamps.md', 'Лампи'], ['parameters.md', 'Норми'], ['after-replacement.md', 'Після заміни'], ['dtc.md', 'Коди з мануала'], ['missing.md', 'Чого бракує'], ['sources-and-gaps.md', 'Джерела']].filter(m => !m[0] || D.docs[m[0]]);
+const LET = {'Р': 'P', 'С': 'C', 'В': 'B', 'У': 'U', 'А': 'A', 'Е': 'E', 'П': 'P', 'Б': 'B', 'Ц': 'C', 'Д': 'D', 'Ф': 'F'};
+const CODE = /[PCBU][0-3O][0-9A-FO]{3}(?![0-9A-Z])/g;
+const byCode = {};
+for(const r of D.codes) (byCode[r.c.slice(0, 5)] ||= []).push(r);
+
+// "р 0087", "P0087-00", "B1630/23", several codes in one line -> list of clean codes
+function parse(q){
+  const s = q.toUpperCase().replace(/[А-ЯІЇЄ]/g, c => LET[c] || c).replace(/([PCBU])[\s\-.:]+(?=[0-3O])/g, '$1').replace(/([PCBU][0-3O][0-9A-FO]{3})[\-\/:.\s]*[0-9A-F]{2}(?![0-9A-Z])/g, '$1 ');
+  return [...new Set((s.match(CODE) || []).map(c => c[0] + c.slice(1).replace(/O/g, '0')))];
+}
+const KIND = {rm: 'Ремонтний мануал', om: 'Посібник власника', cat: 'Каталог деталей', to: 'Робота ТО в 3D', tour: '3D-тур', doc: 'Довідник'};
+function linkHtml(tok){
+  const l = D.links[tok]; if(!l) return '';
+  if(l.off) return `<span><small>${KIND[l.k]}</small>${esc(l.t)}</span>`;      // public copy: the source itself is not published
+  const href = l.href || (l.k === 'doc' ? '#doc=' + l.v : '#');
+  return `<a href="${esc(href)}" data-k="${l.k}" data-v="${esc(l.v || l.href)}"><small>${KIND[l.k]}</small>${esc(l.t)}</a>`;
+}
+const DRIVE = {ok: ['d-ok', 'Їхати можна, ремонт не терміновий'], care: ['d-care', 'Обережно: без навантаження, до ремонту'], stop: ['d-stop', 'Не їхати, доки причину не перевірено']};
+const ORDER = ['to', 'tour', 'rm', 'doc', 'om', 'cat'];
+function card(r){
+  const g = D.groups[r.g], causes = r.causes || g.causes, check = r.check || g.check, cs = r.cs || 'p', dr = DRIVE[r.drive || g.drive];
+  const links = [...(r.links || g.links || [])].sort((a, b) => ORDER.indexOf(a.split(':')[0]) - ORDER.indexOf(b.split(':')[0]));
+  const from = {p: 'практика, не мануал Toyota', rm: 'за мануалом цього авто', own: 'за ремонтом цього авто і практикою', l3: 'за таблицею MMT, спільною для 5 і 6 ступенів'}[cs];
+  const checkFrom = r.cs === 'rm' ? 'за мануалом цього авто' : 'практика, не мануал Toyota';
+  const src = r.s.map(k => { const [t, u] = D.sources[k]; return u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>` : esc(t); }).join('; ');
+  return `<article class="card"><header><b>${r.c}</b><h2>${esc(r.t)}</h2><span class="sys">${esc(g.sys)}</span></header>
+    ${r.fit === 'no' ? '<p class="drive d-care">Код не для цього авто</p>' : `<p class="drive ${dr[0]}">${dr[1]}</p>`}
+    ${r.cond ? `<p><b>Коли з'являється.</b> ${esc(r.cond)}</p>` : ''}${r.flash ? `<p class="mut">Код блимання лампи: ${esc(r.flash)}</p>` : ''}
+    ${r.own ? `<p class="note"><b>На цьому авто.</b> ${esc(r.own)}</p>` : ''}${r.note ? `<p class="note">${esc(r.note)}</p>` : ''}${r.tip || g.tip ? `<p class="note"><b>Безпека.</b> ${esc(r.tip || g.tip)}</p>` : ''}
+    <div class="cols"><div><h3>Можливі причини<small>${r.causes || !(cs === 'rm' && r.check && !r.causes && r.g !== 'srss') ? from : 'практика, не мануал Toyota'}</small></h3><ol>${causes.map(x => `<li>${esc(x)}</li>`).join('')}</ol></div>
+    <div><h3>Що перевірити<small>${checkFrom}</small></h3><ol>${check.map(x => `<li>${esc(x)}</li>`).join('')}</ol></div></div>
+    ${links.length ? `<div class="links">${links.map(linkHtml).join('')}</div>` : ''}
+    <p class="src">Значення коду: ${src}.</p></article>`;
+}
+const SYS = {P: 'двигун і трансмісія', C: 'ходова: гальма, кермо', B: 'кузов, щиток, подушки, клімат', U: "зв'язок між блоками"};
+const PSUB = {0: 'подача пального, повітря, вихлоп', 1: 'подача пального й повітря', 2: 'подача пального, форсунки', 3: 'пропуски запалювання, свічки', 4: 'система вихлопу: EGR, фільтр', 5: 'швидкість, холостий хід, живлення', 6: 'блок керування та його виходи', 7: 'коробка передач', 8: 'коробка передач', 9: 'коробка передач'};
+function unknown(code){
+  const own = code[1] === '1' || (code[0] !== 'P' && code[1] !== '0'), sub = code[0] === 'P' && code[1] === '0' ? PSUB[code[2]] : '';
+  const near = Object.keys(byCode).filter(k => k.slice(0, 4) === code.slice(0, 4)).slice(0, 8);
+  return `<article class="card"><header><b>${code}</b><h2>Цього коду в базі немає</h2></header>
+    <p>Що видно із самого коду: <b>${SYS[code[0]]}</b>${sub ? `, група «${sub}»` : ''}. ${own ? 'Код виробника: загальне значення з інтернету може не підійти, потрібен опис саме Toyota.' : 'Код стандартний або зарезервований.'}</p>
+    <h3>Що робити</h3><ol><li>Перевірити, чи вибрано в сканері правильні модель, двигун і коробку.</li><li>Записати freeze frame, стерти код, повторити умови. Не повернувся — шукати слабкий контакт.</li><li>Перевірити АКБ, клеми, запобіжники, роз'єм названої деталі.</li><li>Подивитися опис коду в самому сканері: Techstream показує офіційну назву.</li></ol>
+    ${near.length ? `<p>Близькі коди: ${near.map(codeBtn).join(', ')}</p>` : ''}</article>`;
+}
+const codeBtn = c => `<button class="lk" data-code="${c}">${c}</button>`;
+const rows = list => `<table class="list">${list.map(r => `<tr><td>${codeBtn(r.c)}</td><td>${esc(r.t)}<br><span class="mut">${esc(D.groups[r.g].sys)}</span></td></tr>`).join('')}</table>`;
+// which code to start with when there are several
+const prio = c => c[0] === 'U' ? 1 : ['P0562', 'P0563', 'C1241', 'C1242', 'C1417', 'P0885', 'P0887', 'P0685', 'C1551', 'C1552'].includes(c) ? 0 : ['P0641', 'P0651', 'P0697'].includes(c) ? 2 : 3;
+function search(q){
+  const out = $('out'); q = q.trim();
+  if(!q){ out.innerHTML = intro(); return; }
+  const codes = parse(q);
+  if(codes.length){
+    let head = '';
+    if(codes.length > 1){
+      codes.sort((a, b) => prio(a) - prio(b));
+      head = `<div class="card"><h2 style="margin-top:0">З чого почати</h2><p>Порядок: живлення, потім зв'язок (U), потім решта. Перший код часто тягне за собою інші.</p><p>${codes.map(codeBtn).join(' → ')}</p>${codes.includes('P252F') && codes.includes('P2463') ? '<p class="note">P252F разом із P2463: спершу P252F (олива), так каже мануал.</p>' : ''}</div>`;
+    }
+    out.innerHTML = head + codes.map(c => (byCode[c] || []).map(card).join('') || unknown(c)).join('');
+    return;
+  }
+  const part = q.toUpperCase().replace(/[А-ЯІЇЄ]/g, c => LET[c] || c).replace(/\s/g, ''), low = q.toLowerCase();
+  let list = [];
+  if(/^\d{4}$/.test(part)) list = D.codes.filter(r => r.c.slice(1, 5) === part);
+  else if(/^[PCBU][0-9A-F]{0,3}$/.test(part)) list = D.codes.filter(r => r.c.startsWith(part));
+  else if(/^\d{2}$|^A2$/.test(part)) list = D.codes.filter(r => r.c.endsWith('/' + part) || (r.flash || '').match(/[0-9A-Z]+/g)?.includes(part));
+  if(!list.length && low.length > 2) list = D.codes.filter(r => (r.t + ' ' + D.groups[r.g].sys + ' ' + (r.causes || D.groups[r.g].causes).join(' ')).toLowerCase().includes(low));
+  out.innerHTML = list.length ? `<p class="mut">Знайдено: ${list.length}</p>${rows(list.slice(0, 150))}` : `<p>Нічого не знайдено. Код має літеру P, C, B або U і чотири знаки, наприклад P0810.</p>`;
+}
+function intro(){
+  const by = {}; for(const r of D.codes) if(r.fit !== 'no') (by[D.groups[r.g].sys] ||= []).push(r);
+  return `<p class="mut">Можна ввести кілька кодів через кому, частину коду або слово: «EGR», «форсунка», «зчеплення».</p><h2>Усі коди за системами</h2>` + Object.entries(by).map(([s, l]) => `<details class="card"><summary><b>${esc(s)}</b> <span class="mut">· ${l.length}</span></summary>${rows(l)}</details>`).join('');
+}
+function showSearch(q){
+  $('main').innerHTML = `<h1>Код несправності</h1><form class="search" id="f"><input id="q" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Код несправності" placeholder="Наприклад, P0810"><button>Знайти</button></form><div id="out" aria-live="polite"></div>`;
+  $('q').value = q; search(q);
+  $('q').addEventListener('input', e => search(e.target.value));
+  $('f').addEventListener('submit', e => { e.preventDefault(); location.hash = $('q').value.trim() ? 'q=' + encodeURIComponent($('q').value.trim()) : ''; search($('q').value); });
+}
+// ---- small markdown renderer for our own documents ----
+function inline(s){
+  const keep = []; const hold = h => `\u0001${keep.push(h) - 1}\u0002`;
+  s = s.replace(/`([^`]+)`/g, (_, a) => hold(`<code>${esc(a)}</code>`));
+  s = s.replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_, t, u) => {
+    if(/^https?:/.test(u) || u.startsWith('../TechDoc/')) return hold(`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`);
+    const m = u.match(/^([\w-]+\.md)/); if(m) return hold(D.docs[m[1]] ? `<a href="#doc=${m[1]}" data-k="doc" data-v="${m[1]}">${esc(D.docs[m[1]].match(/^# (.+)$/m)[1])}</a>` : esc(t));
+    return hold(`<a href="${esc(u)}" data-k="${u.includes('OwnersManual') ? 'om' : u.includes('EPC/') ? 'cat' : 'rm'}" data-v="${esc(u)}">${esc(t)}</a>`);
+  });
+  s = esc(s).replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>').replace(/\b[PCBU][0-3][0-9A-F]{3}\b/g, c => byCode[c] ? codeBtn(c) : c);
+  while(/\u0001\d+\u0002/.test(s)) s = s.replace(/\u0001(\d+)\u0002/g, (_, i) => keep[i]);
+  return s;
+}
+function md(src){
+  const L = src.split('\n'), o = []; let i = 0;
+  const cells = l => l.trim().replace(/^\||\|$/g, '').split('|').map(c => inline(c.trim()));
+  const list = ind => {                                   // nested lists by indentation
+    const first = L[i].match(/^(\s*)(\d+\.|-)\s/), tag = first[2] === '-' ? 'ul' : 'ol'; let h = `<${tag}>`;
+    while(i < L.length){
+      const m = L[i].match(/^(\s*)(\d+\.|-)\s+(.*)$/); if(!m || m[1].length < ind) break;
+      if(m[1].length > ind){ h = h.replace(/<\/li>$/, '') + list(m[1].length) + '</li>'; continue; }
+      if((m[2] === '-' ? 'ul' : 'ol') !== tag) break;
+      h += `<li>${inline(m[3])}</li>`; i++;
+    }
+    return h + `</${tag}>`;
+  };
+  while(i < L.length){
+    const l = L[i]; let m;
+    if(!l.trim()){ i++; continue; }
+    if(l.startsWith('```')){ const b = []; i++; while(i < L.length && !L[i].startsWith('```')) b.push(L[i++]); i++; o.push(`<pre>${esc(b.join('\n'))}</pre>`); continue; }
+    if((m = l.match(/^(#{1,4}) (.+)$/))){ o.push(`<h${m[1].length}>${inline(m[2])}</h${m[1].length}>`); i++; continue; }
+    if(l.startsWith('|')){ const h = cells(l), b = []; i += 2; while(i < L.length && L[i].startsWith('|')) b.push(cells(L[i++])); o.push(`<div class="scroll"><table><thead><tr>${h.map(c => `<th>${c}</th>`).join('')}</tr></thead><tbody>${b.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`); continue; }
+    if(l.startsWith('>')){ const b = []; while(i < L.length && L[i].startsWith('>')) b.push(L[i++].replace(/^>\s?/, '')); o.push(`<blockquote>${inline(b.join(' '))}</blockquote>`); continue; }
+    if(/^\s*(\d+\.|-)\s/.test(l)){ o.push(list(l.match(/^\s*/)[0].length)); continue; }
+    const b = []; while(i < L.length && L[i].trim() && !/^(#|\||>|```|\s*(\d+\.|-)\s)/.test(L[i])) b.push(L[i++]); o.push(`<p>${b.map(inline).join('<br>')}</p>`);
+  }
+  return o.join('\n');
+}
+function route(){
+  const h = decodeURIComponent(location.hash.slice(1)), doc = h.startsWith('doc=') && D.docs[h.slice(4)] ? h.slice(4) : '';
+  $('menu').innerHTML = MENU.map(([f, t]) => `<button data-doc="${f}" aria-current="${f === doc}">${t}</button>`).join('');
+  $('menu').querySelector('[aria-current="true"]').scrollIntoView({block: 'nearest', inline: 'center'});
+  if(doc) $('main').innerHTML = `<div class="doc">${md(D.docs[doc])}</div>`; else showSearch(h.startsWith('q=') ? h.slice(2) : '');
+  scrollTo(0, 0);
+}
+addEventListener('hashchange', route);
+const go = h => { if(location.hash.slice(1) === h) route(); else location.hash = h; };
+document.addEventListener('click', e => {
+  const m = e.target.closest('[data-doc]'); if(m){ go(m.dataset.doc ? 'doc=' + m.dataset.doc : ''); return; }
+  const c = e.target.closest('[data-code]'); if(c){ go('q=' + c.dataset.code); return; }
+  const a = e.target.closest('a[data-k]'); if(!a || a.dataset.k === 'doc') return;
+  if(parent !== window && !e.metaKey && !e.ctrlKey){ e.preventDefault(); parent.postMessage({garage: a.dataset.k, v: a.dataset.v.replace(/^\.\.\//, '')}, '*'); }   // the site opens its own tab
+  else if(a.dataset.k === 'to' || a.dataset.k === 'tour'){ e.preventDefault(); location.href = '../index.html'; }
+});
+route();
+</script>
+</body>
+</html>

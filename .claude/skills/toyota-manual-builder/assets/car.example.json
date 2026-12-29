@@ -1,0 +1,258 @@
+{
+ "title": "Toyota MODEL",
+ "title_strip": "Toyota Model 2010–2015 ",
+ "car_label": "NLP121",
+ "fit_line": "frame / engine / gearbox / LHD / build month",
+ "built": "06/2011",
+ "manual_dir": "RM16U6",
+ "manual_name": "RM16U6",
+ "manual_index_title": "Toyota Verso-S &mdash; English Repair Manual (11/2010-) RM16U6",
+ "archive_image_host": "http://example.org",
+ "engine": "1ND-TV",
+ "foreign_engines": [
+  "1NR-FE",
+  "1NZ-FE"
+ ],
+ "dims": {
+  "model": [
+   [
+    "NLP121"
+   ],
+   [
+    "NSP120",
+    "NCP120",
+    "NCP121"
+   ]
+  ],
+  "engine": [
+   [
+    "1NDTV"
+   ],
+   [
+    "1NRFE",
+    "1NZFE",
+    "2NZFE"
+   ]
+  ],
+  "trans": [
+   [
+    "6FS",
+    "MTM"
+   ],
+   [
+    "6F",
+    "CVT",
+    "5F",
+    "ATM",
+    "MTX"
+   ]
+  ],
+  "steer": [
+   [
+    "LHD"
+   ],
+   [
+    "RHD"
+   ]
+  ]
+ },
+ "fig_no": [
+  "1NRFE",
+  "1NR-FE",
+  "1NZFE",
+  "1NZ-FE",
+  "RHD",
+  "CVT",
+  "NSP120",
+  "W/O(STOP",
+  "FOR DRUM"
+ ],
+ "fig_yes": [
+  "1NDTV",
+  "1ND-TV",
+  "LHD",
+  "MTM",
+  "NLP121"
+ ],
+ "fig_override": {},
+ "groups": [
+  [
+   "1",
+   "Двигун"
+  ],
+  [
+   "2",
+   "Паливна система та EGR"
+  ],
+  [
+   "3",
+   "Трансмісія та зчеплення"
+  ],
+  [
+   "41",
+   "Ходова: маточини та колеса"
+  ],
+  [
+   "43",
+   "Трансмісія: привідні вали"
+  ],
+  [
+   "45",
+   "Кермове керування"
+  ],
+  [
+   "46",
+   "Гальма"
+  ],
+  [
+   "47",
+   "Гальма"
+  ],
+  [
+   "48",
+   "Підвіска"
+  ],
+  [
+   "8",
+   "Кузов та електрика"
+  ],
+  [
+   "81",
+   "Світло"
+  ],
+  [
+   "82",
+   "Електрика: акумулятор"
+  ],
+  [
+   "83",
+   "Електрика: прилади"
+  ],
+  [
+   "84",
+   "Електрика: блоки керування, реле, датчики"
+  ],
+  [
+   "85",
+   "Склоочисники"
+  ],
+  [
+   "86",
+   "Електрика: сигнал"
+  ],
+  [
+   "87",
+   "Опалення та кондиціонер"
+  ],
+  [
+   "5",
+   "Кузов: перед, капот, скло"
+  ],
+  [
+   "6",
+   "Кузов: двері та кришка багажника"
+  ],
+  [
+   "7",
+   "Кузов: зовнішні елементи"
+  ],
+  [
+   "8701",
+   "Кузов: дзеркала"
+  ]
+ ],
+ "manual_map": {
+  "1107": [
+   "ENGINE ASSEMBLY",
+   "ENGINE UNIT"
+  ],
+  "2501": [
+   "EGR VALVE",
+   "EGR COOLER",
+   "ECD SYSTEM"
+  ],
+  "4707": [
+   "REAR BRAKE(for Disc Type)",
+   "BRAKE SYSTEM (OTHER)"
+  ]
+ },
+ "torque_keys": [
+  [
+   "ENGINE MOUNTING|MOVING CONTROL ROD|MOUNTING STAY",
+   "1107"
+  ],
+  [
+   "EXHAUST MANIFOLD|CONVERTER|TURBO",
+   "1701"
+  ],
+  [
+   "AIR CLEANER|AIR TUBE|AIR PIPE|AIR HOSE",
+   "1703"
+  ],
+  [
+   "RADIATOR|RESERVE TANK",
+   "1603"
+  ],
+  [
+   "BATTERY",
+   "8201"
+  ],
+  [
+   "UNDER COVER|CROSSMEMBER",
+   "5102"
+  ],
+  [
+   "DIFFERENTIAL PRESSURE SENSOR",
+   "8401"
+  ],
+  [
+   "FRONT WHEELS?",
+   "4303"
+  ],
+  [
+   "FLYWHEEL|CRANKSHAFT POSITION SENSOR|CYLINDER BLOCK",
+   "1104"
+  ],
+  [
+   "COWL",
+   "5503"
+  ],
+  [
+   "EGR",
+   "2501"
+  ]
+ ],
+ "kits": [
+  [
+   "🛢 Заміна оливи",
+   [
+    [
+     "1502",
+     "04152",
+     null
+    ],
+    [
+     "1502",
+     "15620C",
+     null
+    ],
+    [
+     "1105",
+     "12101B",
+     null
+    ]
+   ],
+   "олива: ACEA C2, SAE 0W-30 (заводська), 3,9 л з фільтром — посібник власника, с. 505–508; купуйте окремо"
+  ]
+ ],
+ "specs_html": "<details class=\"box specs\" open><summary>Дані для ТО (посібник власника)</summary><table class=\"srch\"><tr><td>Моторна олива</td><td><b>клас, в’язкість, об’єм</b></td><td class=\"mut\">с. ...</td></tr></table></details>",
+ "list_key": "parts_list",
+ "serve_dirs": [
+  "EPC",
+  "RM16U6",
+  "OwnersManual",
+  "Diagnostics",
+  "TechDoc"
+ ],
+ "car_line": "Toyota MODEL"
+}

@@ -1,0 +1,86 @@
+{
+ "MMTSYM": [
+  "Ознаки MMT",
+  "RM100000000N2TT.xml"
+ ],
+ "SLS": [
+  "Соленоїд блокування",
+  "AWIt_XYrRvZszzJrjTKl"
+ ],
+ "MMTINIT": [
+  "Ініціалізація MMT",
+  "RM100000000N2UG.xml"
+ ],
+ "ECD": [
+  "ECD, попередження",
+  "RM100000000MZWN.xml"
+ ],
+ "EGT": [
+  "P0545, P0546",
+  "AWIt_D_5U9h2CeTmcCDT"
+ ],
+ "CHG": [
+  "Зарядка",
+  "RM100000000N1LI.xml"
+ ],
+ "COOL": [
+  "Охолодження",
+  "RM100000000N0IA.xml"
+ ],
+ "IMMO": [
+  "B2784",
+  "AWIt_q3hU9h2CeTmcCSn"
+ ],
+ "CAN": [
+  "Шина CAN",
+  "RM100000000N1OF.xml"
+ ],
+ "CANM": [
+  "CAN щитка",
+  "RM100000000N20V.xml"
+ ],
+ "METER": [
+  "Коди щитка",
+  "AWIt_sx4rzlLPWuuTnqM"
+ ],
+ "TURN": [
+  "B1507, B1508",
+  "RM100000000N219.xml"
+ ],
+ "C1241": [
+  "C1241",
+  "AWIt_es3rzlLPWuuTniV"
+ ],
+ "LOCK": [
+  "Центральний замок",
+  "RM100000000N1QZ.xml"
+ ],
+ "IGN": [
+  "Замок запалювання",
+  "AWIt_S0FBFyj9RK35fCG"
+ ],
+ "DEF": [
+  "Реле DEF",
+  "AWIt_z_7BFyj9RK35fJ6"
+ ],
+ "DEFAT": [
+  "Обігрів скла",
+  "AWIt_z7qBFyj9RK35fJ3"
+ ],
+ "SPD": [
+  "Сигнал швидкості",
+  "RM100000000N20E.xml"
+ ],
+ "REARL": [
+  "Задній ліхтар",
+  "AWIt_2l9RvZszzJrjTcN"
+ ],
+ "SRS": [
+  "B1630/23",
+  "AWIt_turBFyj9RK35fHt"
+ ],
+ "CC": [
+  "Виводи ECM",
+  "RM100000000N0OO.xml"
+ ]
+}

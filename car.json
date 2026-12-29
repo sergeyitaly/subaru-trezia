@@ -1,0 +1,617 @@
+{
+ "title": "Toyota Verso-S",
+ "title_strip": "Toyota Verso-s 2010–2015 ",
+ "car_label": "NLP121",
+ "fit_line": "NLP121 / 1ND-TV / MMT / LHD / 06.2011",
+ "built": "06/2011",
+ "manual_dir": "RM16U6",
+ "manual_name": "RM16U6",
+ "manual_index_title": "Toyota Verso-S &mdash; English Repair Manual (11/2010-) RM16U6",
+ "archive_image_host": "http://zatonevkredit.ru",
+ "engine": "1ND-TV",
+ "foreign_engines": [
+  "1NR-FE",
+  "1NZ-FE"
+ ],
+ "dims": {
+  "model": [
+   [
+    "NLP121"
+   ],
+   [
+    "NSP120",
+    "NCP120",
+    "NCP121"
+   ]
+  ],
+  "engine": [
+   [
+    "1NDTV"
+   ],
+   [
+    "1NRFE",
+    "1NZFE",
+    "2NZFE"
+   ]
+  ],
+  "trans": [
+   [
+    "6FS",
+    "MTM"
+   ],
+   [
+    "6F",
+    "CVT",
+    "5F",
+    "ATM",
+    "MTX"
+   ]
+  ],
+  "steer": [
+   [
+    "LHD"
+   ],
+   [
+    "RHD"
+   ]
+  ]
+ },
+ "fig_no": [
+  "1NRFE",
+  "1NR-FE",
+  "1NZFE",
+  "1NZ-FE",
+  "RHD",
+  "CVT",
+  "NSP120",
+  "W/O(STOP",
+  "FOR DRUM"
+ ],
+ "fig_yes": [
+  "1NDTV",
+  "1ND-TV",
+  "LHD",
+  "MTM",
+  "NLP121"
+ ],
+ "fig_override": {
+  "772974G": "no",
+  "772878": "no",
+  "772883H": "yes",
+  "772879C": "yes",
+  "312374": "no"
+ },
+ "groups": [
+  [
+   "1",
+   "Двигун 1ND-TV"
+  ],
+  [
+   "2",
+   "Паливна система та EGR"
+  ],
+  [
+   "3",
+   "Трансмісія MMT та зчеплення"
+  ],
+  [
+   "41",
+   "Ходова: маточини та колеса"
+  ],
+  [
+   "43",
+   "Трансмісія: привідні вали"
+  ],
+  [
+   "45",
+   "Кермове керування"
+  ],
+  [
+   "46",
+   "Гальма"
+  ],
+  [
+   "47",
+   "Гальма"
+  ],
+  [
+   "48",
+   "Підвіска"
+  ],
+  [
+   "8",
+   "Кузов та електрика"
+  ],
+  [
+   "81",
+   "Світло"
+  ],
+  [
+   "82",
+   "Електрика: акумулятор"
+  ],
+  [
+   "83",
+   "Електрика: прилади"
+  ],
+  [
+   "84",
+   "Електрика: блоки керування, реле, датчики"
+  ],
+  [
+   "85",
+   "Склоочисники"
+  ],
+  [
+   "86",
+   "Електрика: сигнал"
+  ],
+  [
+   "87",
+   "Опалення та кондиціонер"
+  ],
+  [
+   "5",
+   "Кузов: перед, капот, скло"
+  ],
+  [
+   "6",
+   "Кузов: двері та кришка багажника"
+  ],
+  [
+   "7",
+   "Кузов: зовнішні елементи"
+  ],
+  [
+   "8701",
+   "Кузов: дзеркала"
+  ]
+ ],
+ "manual_map": {
+  "1107": [
+   "ENGINE ASSEMBLY",
+   "ENGINE UNIT"
+  ],
+  "1601": [
+   "COOLING SYSTEM",
+   "COOLANT"
+  ],
+  "1603": [
+   "COOLING SYSTEM",
+   "COOLANT",
+   "THERMOSTAT"
+  ],
+  "1605": [
+   "CHARGING SYSTEM"
+  ],
+  "1701": [
+   "EXHAUST MANIFOLD",
+   "INTAKE MANIFOLD",
+   "THROTTLE BODY",
+   "EXHAUST GAS TEMPERATURE SENSOR"
+  ],
+  "1903": [
+   "1ND-TV BATTERY / CHARGING",
+   "CHARGING SYSTEM"
+  ],
+  "1904": [
+   "STARTER(w/ Stop And Start System)",
+   "STOP AND START SYSTEM",
+   "ENGINE STOP AND START ECU"
+  ],
+  "2201": [
+   "FUEL INJECTOR",
+   "ECD SYSTEM"
+  ],
+  "2202": [
+   "ECD SYSTEM"
+  ],
+  "2211": [
+   "ECD SYSTEM",
+   "FUEL INJECTOR"
+  ],
+  "2501": [
+   "EGR VALVE",
+   "EGR COOLER",
+   "ECD SYSTEM"
+  ],
+  "3101": [
+   "MULTI-MODE MANUAL TRANSAXLE SYSTEM"
+  ],
+  "3107": [
+   "MULTI-MODE MANUAL TRANSAXLE SYSTEM",
+   "MULTI-MODE MANUAL TRANSAXLE ECU"
+  ],
+  "3301": [
+   "OUTPUT SHAFT",
+   "MULTI-MODE MANUAL TRANSAXLE SYSTEM"
+  ],
+  "4102": [
+   "REAR SPEED SENSOR",
+   "REAR BRAKE(for Disc Type)"
+  ],
+  "4505": [
+   "STEERING COLUMN ASSEMBLY(for LHD)",
+   "STEERING LOCK SYSTEM"
+  ],
+  "4601": [
+   "REAR BRAKE(for Disc Type)"
+  ],
+  "4702": [
+   "BRAKE SYSTEM (OTHER)"
+  ],
+  "4705": [
+   "BRAKE SYSTEM (OTHER)",
+   "VEHICLE STABILITY CONTROL SYSTEM"
+  ],
+  "4707": [
+   "REAR BRAKE(for Disc Type)",
+   "BRAKE SYSTEM (OTHER)"
+  ],
+  "4804": [
+   "REAR SHOCK ABSORBER"
+  ],
+  "8501": [
+   "WIPER AND WASHER SYSTEM(w/ Rain Sensor)"
+  ],
+  "8502": [
+   "WIPER AND WASHER SYSTEM(w/ Rain Sensor)"
+  ],
+  "8111": [
+   "REAR COMBINATION LIGHT ASSEMBLY"
+  ],
+  "8121": [
+   "FOOTWELL LIGHT(for LH Side)"
+  ],
+  "8201": [
+   "1ND-TV BATTERY / CHARGING",
+   "CHARGING SYSTEM"
+  ],
+  "8301": [
+   "METER / GAUGE SYSTEM"
+  ],
+  "8401": [
+   "RELAY",
+   "MAIN BODY ECU",
+   "CAN COMMUNICATION SYSTEM",
+   "HAZARD WARNING SWITCH",
+   "IGNITION SWITCH",
+   "POWER DOOR LOCK CONTROL SYSTEM",
+   "ENTRY AND START SYSTEM(for Entry Function)",
+   "ENTRY AND START SYSTEM(for Start Function)",
+   "STEERING LOCK SYSTEM"
+  ],
+  "8405": [
+   "ECD SYSTEM",
+   "ECM",
+   "CAMSHAFT POSITION SENSOR",
+   "EXHAUST GAS TEMPERATURE SENSOR",
+   "CRUISE CONTROL SYSTEM"
+  ],
+  "8407": [
+   "STOP AND START SYSTEM",
+   "ENGINE STOP AND START ECU"
+  ],
+  "8410": [
+   "MULTI-MODE MANUAL TRANSAXLE ECU",
+   "MULTI-MODE MANUAL TRANSAXLE SYSTEM"
+  ],
+  "8414": [
+   "VEHICLE STABILITY CONTROL SYSTEM",
+   "REAR SPEED SENSOR"
+  ],
+  "8420": [
+   "DOOR CONTROL RECEIVER",
+   "TRANSMITTER BATTERY(w/ Entry and Start System)"
+  ],
+  "6706": [
+   "REAR DOOR LOCK",
+   "POWER DOOR LOCK CONTROL SYSTEM"
+  ],
+  "6703": [
+   "POWER DOOR LOCK CONTROL SYSTEM"
+  ],
+  "6709": [
+   "POWER DOOR LOCK CONTROL SYSTEM",
+   "ENTRY AND START SYSTEM(for Entry Function)"
+  ],
+  "6708": [
+   "WINDOW DEFOGGER SYSTEM"
+  ],
+  "1104": [
+   "CAMSHAFT",
+   "ENGINE UNIT"
+  ],
+  "1106": [
+   "FRONT CRANKSHAFT OIL SEAL",
+   "ENGINE UNIT"
+  ],
+  "1302": [
+   "CAMSHAFT",
+   "CAMSHAFT POSITION SENSOR"
+  ],
+  "3102": [
+   "MULTI-MODE MANUAL TRANSAXLE SYSTEM"
+  ],
+  "3103": [
+   "MULTI-MODE MANUAL TRANSAXLE SYSTEM"
+  ],
+  "3105": [
+   "MULTI-MODE MANUAL TRANSAXLE SYSTEM"
+  ],
+  "3106": [
+   "MULTI-MODE MANUAL TRANSAXLE SYSTEM",
+   "MULTI-MODE MANUAL TRANSAXLE ECU"
+  ],
+  "4708": [
+   "BRAKE SYSTEM (OTHER)",
+   "VEHICLE STABILITY CONTROL SYSTEM"
+  ],
+  "1702": [
+   "EXHAUST GAS TEMPERATURE SENSOR",
+   "EXHAUST MANIFOLD"
+  ],
+  "7701": [
+   "FUEL TANK CAP"
+  ]
+ },
+ "torque_keys": [
+  [
+   "ENGINE MOUNTING|MOVING CONTROL ROD|MOUNTING STAY",
+   "1107"
+  ],
+  [
+   "EXHAUST MANIFOLD|CONVERTER|TURBO",
+   "1701"
+  ],
+  [
+   "AIR CLEANER|AIR TUBE|AIR PIPE|AIR HOSE",
+   "1703"
+  ],
+  [
+   "RADIATOR|RESERVE TANK",
+   "1603"
+  ],
+  [
+   "BATTERY",
+   "8201"
+  ],
+  [
+   "UNDER COVER|CROSSMEMBER",
+   "5102"
+  ],
+  [
+   "DIFFERENTIAL PRESSURE SENSOR",
+   "8401"
+  ],
+  [
+   "FRONT WHEELS?",
+   "4303"
+  ],
+  [
+   "FLYWHEEL|CRANKSHAFT POSITION SENSOR|CYLINDER BLOCK",
+   "1104"
+  ],
+  [
+   "COWL",
+   "5503"
+  ],
+  [
+   "EGR",
+   "2501"
+  ]
+ ],
+ "kits": [
+  [
+   "🛢 Заміна оливи",
+   [
+    [
+     "1502",
+     "04152",
+     null
+    ],
+    [
+     "1502",
+     "15620C",
+     null
+    ],
+    [
+     "1105",
+     "12101B",
+     null
+    ]
+   ],
+   "олива: ACEA C2, SAE 0W-30 (заводська), 3,9 л з фільтром — посібник власника, с. 505–508; купуйте окремо"
+  ],
+  [
+   "🌬 Фільтри (повітряний, салону, паливний)",
+   [
+    [
+     "1703",
+     "17801",
+     null
+    ],
+    [
+     "8714",
+     "87139C",
+     null
+    ],
+    [
+     "2302",
+     null,
+     "ELEMENT"
+    ]
+   ],
+   ""
+  ],
+  [
+   "🔥 Свічки розжарювання",
+   [
+    [
+     "1901",
+     "19850",
+     null
+    ]
+   ],
+   ""
+  ],
+  [
+   "🛑 Гальмівні колодки передні",
+   [
+    [
+     "4705",
+     "04465",
+     null
+    ]
+   ],
+   ""
+  ],
+  [
+   "🛑 Гальмівні колодки задні",
+   [
+    [
+     "4707",
+     "04466",
+     null
+    ]
+   ],
+   ""
+  ],
+  [
+   "🧽 Двірники",
+   [
+    [
+     "8501",
+     "85220B",
+     null
+    ],
+    [
+     "8502",
+     "85242",
+     null
+    ]
+   ],
+   ""
+  ],
+  [
+   "➰ Ремінь генератора + натягувач",
+   [
+    [
+     "1605",
+     null,
+     "BELT"
+    ],
+    [
+     "1601",
+     "16620",
+     null
+    ]
+   ],
+   ""
+  ],
+  [
+   "💧 Помпа",
+   [
+    [
+     "1601",
+     "16100",
+     null
+    ],
+    [
+     "1601",
+     "16271",
+     null
+    ]
+   ],
+   "аналог: Aisin WPT-180"
+  ],
+  [
+   "⛓ Ланцюг ГРМ (комплект)",
+   [
+    [
+     "1302",
+     "13506",
+     null
+    ],
+    [
+     "1302",
+     "13540",
+     null
+    ],
+    [
+     "1302",
+     "13559",
+     null
+    ],
+    [
+     "1302",
+     "13561",
+     null
+    ],
+    [
+     "1302",
+     "13523",
+     null
+    ],
+    [
+     "1301",
+     "13521",
+     null
+    ],
+    [
+     "1106",
+     "11302A",
+     null
+    ]
+   ],
+   ""
+  ],
+  [
+   "⚙ Зчеплення MMT",
+   [
+    [
+     "3101",
+     "31250",
+     null
+    ],
+    [
+     "3101",
+     "31210",
+     null
+    ],
+    [
+     "3105",
+     "31400",
+     null
+    ]
+   ],
+   "після заміни — ініціалізація MMT (мануал)"
+  ],
+  [
+   "💉 Форсунки",
+   [
+    [
+     "2201",
+     "23670",
+     null
+    ],
+    [
+     "2201",
+     "11176",
+     null
+    ]
+   ],
+   "2 варіанти форсунок (J/L) — звірте зі старими"
+  ]
+ ],
+ "specs_html": "<details class=\"box specs\" open><summary>📗 Дані для ТО (посібник власника Verso-S, 1ND-TV) · <a href=\"../OwnersManual/Toyota_Verso-S_Owners_Manual_OM52C42E_EN.pdf\" target=\"_blank\">відкрити посібник (PDF, EN)</a></summary>\n<table class=\"srch\">\n<tr><td>Моторна олива</td><td><b>ACEA C2</b>, заводська <b>SAE 0W-30</b> (інша олива може пошкодити каталізатор / DPF)</td><td class=\"mut\">с. 368, 505–508</td></tr>\n<tr><td>Об'єм оливи (злив і заливка)</td><td><b>3,9 л</b> з фільтром · 3,5 л без фільтра</td><td class=\"mut\">с. 505</td></tr>\n<tr><td>Антифриз</td><td>Toyota Super Long Life Coolant (готова суміш 50/50, до −35 °C) · <b>4,9 л</b> (з додатковим підігрівачем — 5,3 л)</td><td class=\"mut\">с. 369–370, 509</td></tr>\n<tr><td>Гальмівна рідина / рідина зчеплення</td><td><b>DOT 3</b> (SAE J1703 / FMVSS 116)</td><td class=\"mut\">с. 511–512</td></tr>\n<tr><td>Олива КПП (механіка; для MMT звірте)</td><td>Toyota Genuine Manual Transmission Gear Oil LV <b>API GL-4 SAE 75W</b> · <b>2,4 л</b></td><td class=\"mut\">с. 511</td></tr>\n<tr><td>Тиск у шинах (холодні)</td><td><b>2,3 bar</b> (230 kPa) · запаска T135/70D16 — 4,2 bar</td><td class=\"mut\">с. 513</td></tr>\n<tr><td>Шини / диски</td><td>185/60R15 84H, 185/65R15 88H, 185/60R16 86H · 15×5½J, 16×5½J</td><td class=\"mut\">с. 513</td></tr>\n<tr><td>Момент колісних гайок</td><td><b>103 N·m</b></td><td class=\"mut\">с. 513</td></tr>\n<tr><td>Зазори клапанів (холодний)</td><td>впуск 0,11–0,17 мм · випуск 0,14–0,20 мм</td><td class=\"mut\">с. 503</td></tr>\n<tr><td>Ремінь генератора</td><td>натяг автоматичний; лише посилений (арамідний) ремінь — оригінал або рівноцінний</td><td class=\"mut\">с. 503</td></tr>\n<tr><td>Паливний бак</td><td>42 л, дизель EN590</td><td class=\"mut\">с. 93, 504</td></tr>\n<tr><td>Акумулятор</td><td>12,6–12,8 В заряджений · 12,2–12,4 В наполовину · зарядний струм до 5 А</td><td class=\"mut\">с. 510</td></tr>\n</table><p class=\"note\">Регламент ТО (інтервали) у цьому посібнику не наведено — він у сервісній книжці Toyota.</p></details>",
+ "list_key": "verso_list",
+ "serve_dirs": [
+  "EPC",
+  "RM16U6",
+  "OwnersManual",
+  "Diagnostics",
+  "TechDoc"
+ ],
+ "car_line": "Toyota Verso-S · 1.4 D-4D (1ND-TV) · MMT · 06.2011"
+}

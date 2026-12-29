@@ -1,0 +1,98 @@
+[
+ {
+  "n": 1,
+  "t": "Common rail: зняття, встановлення, рисунок",
+  "where": "Fuel / Common Rail / Components, Installation",
+  "why": "Момент регулятора, трубок і датчика тиску"
+ },
+ {
+  "n": 2,
+  "t": "ECD: ознаки, перелік кодів, Data List, Active Test",
+  "where": "ECD System / Problem Symptoms Table, DTC Chart, Data List",
+  "why": "Норми живих даних, зокрема тиску рейки й наддуву"
+ },
+ {
+  "n": 3,
+  "t": "ECD: виводи блока двигуна",
+  "where": "ECD System / Terminals of ECM",
+  "why": "Напруги на контактах саме для дизеля"
+ },
+ {
+  "n": 4,
+  "t": "Коди пального: P1229, P1272, P0087, P0088, P1604",
+  "where": "ECD System / DTC",
+  "why": "Ваш випадок із регулятором: умова коду й перевірка"
+ },
+ {
+  "n": 5,
+  "t": "CAN: U0073 і перевірка шини",
+  "where": "CAN Communication / How to Proceed, Main Bus",
+  "why": "Код, який у вас повторюється"
+ },
+ {
+  "n": 6,
+  "t": "Електросхеми: живлення, маси, CAN, ECM, MMT",
+  "where": "Electrical Wiring Diagram",
+  "why": "Схеми, роз'єми, точки маси"
+ },
+ {
+  "n": 7,
+  "t": "MMT: перелік кодів, Data List, P0810, P0900, P0919",
+  "where": "Multi-Mode M/T / DTC, Data List",
+  "why": "Норми ходу зчеплення й покрокові перевірки"
+ },
+ {
+  "n": 8,
+  "t": "MMT: калібрування синхронізаторів, прокачування зчеплення",
+  "where": "Multi-Mode M/T / Synchronization Position Calibration; Clutch / Bleeding",
+  "why": "Без цього не завершити ініціалізацію після ремонту коробки"
+ },
+ {
+  "n": 9,
+  "t": "Форсунки й трубки високого тиску",
+  "where": "Fuel / Injector / Installation, Inspection",
+  "why": "Моменти притискачів і трубок, опір"
+ },
+ {
+  "n": 10,
+  "t": "Свічки розжарювання, компресія",
+  "where": "Glow Plug / Inspection; Engine / On-vehicle Inspection",
+  "why": "Момент, опір, норма компресії"
+ },
+ {
+  "n": 11,
+  "t": "Помпа, натягувач, ланцюг ГРМ",
+  "where": "Water Pump; Timing Chain; Drive Belt",
+  "why": "Моменти й мітки ГРМ"
+ },
+ {
+  "n": 12,
+  "t": "Гальма: передні, задні, прокачування з ABS",
+  "where": "Brake / Front Brake, Rear Brake, Bleeding",
+  "why": "Моменти скоб, граничні розміри, зливання через ABS"
+ },
+ {
+  "n": 13,
+  "t": "ABS / VSC: перелік кодів, калібрування нуля",
+  "where": "Vehicle Stability Control / DTC, Calibration",
+  "why": "Коди гальм; що робити після заміни блока"
+ },
+ {
+  "n": 14,
+  "t": "Підвіска, маточини, кермо",
+  "where": "Front / Rear Suspension, Axle Hub, Steering",
+  "why": "Моменти, яких немає в сценаріях, кути коліс"
+ },
+ {
+  "n": 15,
+  "t": "Подушки безпеки",
+  "where": "SRS / Precaution, DTC",
+  "why": "Лише довідка: роботу робить СТО"
+ },
+ {
+  "n": 16,
+  "t": "Клімат",
+  "where": "Air Conditioning / DTC, Refrigerant",
+  "why": "Кількість холодоагенту, приводи"
+ }
+]

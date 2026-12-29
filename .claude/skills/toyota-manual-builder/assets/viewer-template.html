@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@TITLE@</title>
+<style>
+:root{--bg:#f4f5f7;--panel:#ffffff;--fg:#1d2330;--mut:#667085;--line:#dfe3ea;--acc:#c8102e;--accf:#fff;--tab:#e9ecf1}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#11141a;--panel:#181c24;--fg:#e8ebf1;--mut:#9aa3b2;--line:#2a303b;--tab:#1f242e}}
+:root[data-theme="dark"]{--bg:#11141a;--panel:#181c24;--fg:#e8ebf1;--mut:#9aa3b2;--line:#2a303b;--tab:#1f242e}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--fg);font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+header{display:flex;align-items:center;gap:16px;padding:10px 16px;border-bottom:1px solid var(--line);background:var(--panel);flex-wrap:wrap}
+.brand{font-weight:700;font-size:17px;letter-spacing:.2px;white-space:nowrap}
+.brand small{display:block;font-weight:400;font-size:12px;color:var(--mut)}
+nav{display:flex;gap:6px;flex-wrap:wrap}
+nav button{border:1px solid var(--line);background:var(--tab);color:var(--fg);padding:8px 14px;border-radius:999px;font-size:14px;cursor:pointer}
+nav button[aria-selected="true"]{background:var(--acc);border-color:var(--acc);color:var(--accf)}
+body{display:flex;flex-direction:column}main{flex:1;min-height:0;position:relative}
+section{display:none;position:absolute;inset:0}
+section.on{display:block}
+iframe{display:block;width:100%;height:100%;border:0;background:var(--bg)}
+#v3d{position:relative;height:100%;overflow:hidden}
+#c3d{display:block;width:100%;height:100%;touch-action:none}
+.hud{position:absolute;left:16px;right:16px;bottom:16px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;pointer-events:none}
+.hud button{pointer-events:auto;border:1px solid rgba(255,255,255,.35);background:rgba(20,24,32,.72);color:#fff;padding:10px 16px;border-radius:10px;font-size:15px;cursor:pointer;backdrop-filter:blur(6px)}
+.hud button:hover{background:rgba(200,16,46,.85)}
+.hud .st{pointer-events:none;color:#fff;background:rgba(20,24,32,.55);padding:8px 12px;border-radius:10px;font-size:13px}
+.tip{position:absolute;top:14px;left:16px;color:#fff;background:rgba(20,24,32,.55);padding:6px 10px;border-radius:8px;font-size:12px;pointer-events:none}
+.err{position:absolute;inset:0;display:none;align-items:center;justify-content:center;text-align:center;padding:24px;color:var(--fg)}
+#labels{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.lbl{position:absolute;left:0;top:0;white-space:nowrap;background:rgba(255,122,0,.92);color:#111;font:600 12px/1.2 -apple-system,Segoe UI,Arial,sans-serif;padding:4px 8px;border-radius:6px;margin:-30px 0 0 8px;box-shadow:0 2px 8px rgba(0,0,0,.35)}
+.lbl::before{content:"";position:absolute;left:-8px;bottom:-6px;width:10px;height:10px;border-radius:50%;background:#ff7a00;border:2px solid #fff}
+.svc{display:none;position:absolute;top:56px;right:16px;bottom:84px;width:min(380px,calc(100% - 32px));overflow:auto;background:rgba(16,19,26,.88);color:#eef1f6;border:1px solid rgba(255,255,255,.15);border-radius:14px;padding:14px 16px;font-size:14px;line-height:1.45;backdrop-filter:blur(8px)}
+.svc h3{margin:6px 0 8px;font-size:17px}.svc p{margin:6px 0}.svc ol{margin:6px 0;padding-left:20px}
+.svc table{width:100%;border-collapse:collapse;margin:8px 0;font-size:13px}.svc td{border-top:1px solid rgba(255,255,255,.12);padding:5px 4px;vertical-align:top}
+.svc a{color:#8ec5ff}.svc .mut{color:#a9b2c1;font-size:12.5px}.svc .warn{color:#ffcf7a}
+.svc .tq{background:rgba(255,122,0,.16);border:1px solid rgba(255,122,0,.45);border-radius:10px;padding:8px 10px;margin:8px 0}
+.sv-h{display:flex;justify-content:space-between;align-items:center;color:#a9b2c1;font-size:12.5px}
+.sv-h button{background:none;border:0;color:#fff;font-size:18px;cursor:pointer}
+.sv-n{display:flex;gap:8px;margin-top:12px}.sv-n button{flex:1;padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,.3);background:#c8102e;color:#fff;font-size:14px;cursor:pointer}
+.sv-n button:disabled{opacity:.35;cursor:default}.sv-n button:first-child{background:rgba(255,255,255,.08)}
+.tol{display:none;position:absolute;top:16px;left:16px;bottom:16px;width:min(290px,calc(100% - 32px));overflow:auto;background:rgba(16,19,26,.88);color:#eef1f6;border:1px solid rgba(255,255,255,.15);border-radius:14px;padding:12px;backdrop-filter:blur(8px)}
+.tol h3{margin:2px 4px 10px;font-size:16px}.tol h4{margin:12px 4px 7px;font-size:12px;font-weight:600;color:#ffb27a}.tol p{margin:10px 4px 2px;color:#a9b2c1;font-size:12px;line-height:1.4}
+.tol button{display:flex;gap:10px;align-items:center;width:100%;text-align:left;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);color:#fff;border-radius:10px;padding:9px 10px;margin:0 0 7px;cursor:pointer;font:inherit;font-size:14px}
+.tol button:hover{background:rgba(255,255,255,.14)}.tol button[aria-pressed="true"]{background:#c8102e;border-color:#c8102e}.tol button i{font-style:normal;font-size:20px;width:26px;text-align:center;flex:none}.tol button small{display:block;color:#b8c0cd;font-size:12px}.tol button[aria-pressed="true"] small{color:#ffdfe4}
+#v3d.to .tol{display:block}#v3d.to .hud,#v3d.to .tip{display:none}#v3d.to .svc{top:16px;bottom:16px}
+#v3d.svc-on .tip{display:none}
+.drv{display:none;position:absolute;left:calc(50% - 40px);bottom:18px;transform:translateX(-50%);width:min(440px,46%);gap:14px;align-items:center;flex-wrap:wrap;background:rgba(16,19,26,.88);color:#eef1f6;border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:10px 16px;pointer-events:none;font-size:14px}
+.drv .g{display:flex;align-items:baseline;gap:8px;min-width:120px}.drv .g b{font-size:34px;line-height:1;color:#ff8a4a}.drv .g small{color:#b8c0cd;font-size:12px}.drv .r{flex:1;min-width:150px}.drv .bar{height:9px;border-radius:5px;background:rgba(255,255,255,.14);overflow:hidden;margin-bottom:5px}.drv .bar i{display:block;height:100%;width:0;border-radius:5px}.drv .m{flex-basis:100%;min-height:19px;color:#ffcf7a}
+.svc ul{margin:6px 0;padding-left:20px}.svc li{margin:3px 0}.svc .rep,.dgrid button{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.22);color:#fff;border-radius:9px;padding:8px 10px;font:inherit;font-size:13px;cursor:pointer}.dgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:6px 0}.dgrid.big{grid-template-columns:1fr 1fr}.dgrid.big button{padding:16px;font-size:15px;touch-action:none;user-select:none}.dgrid button:active{background:#c8102e}
+.lgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin:10px 0}.lgrid button{background:#0c0e13;border:1px solid rgba(255,255,255,.14);border-radius:8px;padding:3px;cursor:pointer}.lgrid button[aria-pressed="true"]{border-color:#ff7a00;box-shadow:0 0 0 1px #ff7a00}.lgrid canvas{display:block;width:100%}.lcard{border-left:4px solid;background:rgba(255,255,255,.06);border-radius:8px;padding:8px 12px;margin:8px 0;min-height:150px}
+.seq{display:flex;flex-wrap:wrap;gap:4px;align-items:center}.seq b{background:rgba(255,122,0,.2);border:1px solid rgba(255,122,0,.5);border-radius:6px;padding:3px 8px}.seq i{color:#8f98a8;font-style:normal}
+@media (max-width:1100px){.drv{left:16px;transform:none;width:calc(100% - 430px)}}@media (max-width:640px){.drv{display:none!important}}
+@media (max-width:900px){#v3d.to.svc-on .tol{display:none}}
+@media (max-width:640px){.svc{top:auto;bottom:70px;max-height:46%;right:8px;left:8px;width:auto}header{padding:8px 12px}.brand small{display:none}nav button{padding:7px 11px;font-size:13px}.hud button{padding:9px 12px;font-size:14px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">@TITLE@<small>@SUBTITLE@</small></div>
+  <nav role="tablist">
+    <button role="tab" aria-selected="true" data-tab="v3d">3D</button>
+    <button role="tab" aria-selected="false" data-tab="v3d" data-mode="to">ТО і ремонт</button>
+    <button role="tab" aria-selected="false" data-tab="diag" data-src="Diagnostics/index.html">Діагностика</button>
+    <button role="tab" aria-selected="false" data-tab="epc" data-src="EPC/index.html">Каталог деталей</button>
+    <button role="tab" aria-selected="false" data-tab="list" data-src="EPC/list.html">Список замовлення</button>
+    <button role="tab" aria-selected="false" data-tab="rm" data-src="@MANUAL_DIR@/index.html">Ремонтний мануал</button>
+    <button role="tab" aria-selected="false" data-tab="om" data-src="OwnersManual/@OWNERS_PDF@">Посібник власника</button>
+  </nav>
+</header>
+<main>
+  <section id="v3d" class="on">
+    <canvas id="c3d"></canvas>
+    <div class="tip">Миша / палець — обертати · колесо / щипок — наблизити</div>
+    <div class="hud"><button id="bRot">Обертання</button><button id="bReset">Скинути</button><span class="st" id="st"></span></div>
+    <div id="labels"></div><div id="tol" class="tol"></div><div id="svc" class="svc"></div>
+    <div id="err" class="err">Не вдалося завантажити 3D (потрібен інтернет для three.js).</div>
+  </section>
+  <section id="diag"><iframe title="Діагностика"></iframe></section>
+  <section id="epc"><iframe title="Каталог"></iframe></section>
+  <section id="list"><iframe title="Список"></iframe></section>
+  <section id="rm"><iframe title="Мануал"></iframe></section>
+  <section id="om"><iframe title="Посібник"></iframe></section>
+</main>
+
+<script>
+// tabs: load each page on first open; reload the order list every time (it changes)
+document.querySelectorAll('nav button').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('nav button').forEach(x => x.setAttribute('aria-selected', x === b));
+  if(b.dataset.tab === 'v3d'){ document.getElementById('v3d').classList.toggle('to', !!b.dataset.mode); window.dispatchEvent(new CustomEvent('v3dmode', {detail: b.dataset.mode || ''})); }
+  document.querySelectorAll('main section').forEach(s => s.classList.toggle('on', s.id === b.dataset.tab));
+  const fr = document.querySelector('#' + b.dataset.tab + ' iframe');
+  if(fr && b.dataset.src && (!fr.src || b.dataset.tab === 'list')) fr.src = b.dataset.src;
+  window.dispatchEvent(new Event('resize'));
+}));
+</script>
+
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+ "three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+const $ = id => document.getElementById(id), V3 = a => new THREE.Vector3(...a);
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v)), ease = t => t * t * (3 - 2 * t);
+const renderer = new THREE.WebGLRenderer({canvas: $('c3d'), antialias: true});
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.shadowMap.enabled = true; renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.shadowMap.autoUpdate = false; renderer.shadowMap.needsUpdate = true;      // redrawn only when a part moves
+const scene = new THREE.Scene(); scene.background = new THREE.Color(0xb9cbe0);
+const camera = new THREE.PerspectiveCamera(40, 1, 0.05, 400), controls = new OrbitControls(camera, $('c3d')); controls.enableDamping = true;
+scene.add(new THREE.HemisphereLight(0xffffff, 0x556070, 1.4));
+const sun = new THREE.DirectionalLight(0xffffff, 2.2); sun.position.set(6, 10, 4); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.normalBias = 0.02;
+Object.assign(sun.shadow.camera, {left: -4.2, right: 4.2, top: 4.2, bottom: -4.2, near: 1, far: 30}); scene.add(sun);
+const lamp = new THREE.PointLight(0xffffff, 0, 3); scene.add(lamp);                 // work light under the car
+const ground = new THREE.Mesh(new THREE.PlaneGeometry(200, 200), new THREE.MeshStandardMaterial({color: 0x6b7076, roughness: 1})); ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
+
+// ---------- helpers ----------
+const mat = (color, o = {}) => new THREE.MeshStandardMaterial({color, roughness: 0.55, metalness: 0.1, ...o});
+const mesh = (parent, geo, m, x = 0, y = 0, z = 0) => { const q = new THREE.Mesh(geo, m); q.position.set(x, y, z); q.castShadow = q.receiveShadow = true; parent.add(q); return q; };
+// BAY: every named part. A part gets its OWN materials, otherwise highlighting it lights up its neighbours.
+const BAY = {}, G3 = (name, parent, x = 0, y = 0, z = 0) => { const g = new THREE.Group(); g.position.set(x, y, z); parent.add(g); if(name) BAY[name] = g; return g; };
+// MOV: declarative animation. State key k = 0 (installed) .. 1 (moved by shift, turned by turn, hidden past hideAt).
+const MOV = [], mv = (k, o, shift, turn = [0, 0, 0], hideAt = 9) => { MOV.push({k, o, p: o.position.clone(), r: o.rotation.clone(), shift: V3(shift), turn, hideAt}); return o; };
+// NEWC: material that changes from worn to new when key k > 0.5.
+const NEWC = [], wear = (m, old, nw, k) => { m.color.set(old); NEWC.push([m, new THREE.Color(old), new THREE.Color(nw), k]); return m; };
+
+// ---------- the car: REPLACE THIS PLACEHOLDER (see references/model-3d.md) ----------
+// model space: X = length (rear 0 -> front), Y = up, +Z = right side. Set the four numbers from the owner's manual.
+const DIM = {len: 3.99, wb: 2.55, rear: 0.66, half: 0.848, height: 1.59, tyre: 0.315};
+const carRoot = new THREE.Group(), car = new THREE.Group(); car.position.x = -DIM.len / 2; carRoot.add(car); scene.add(carRoot);
+const paint = mat(0xc4c8cd, {metalness: 0.5, roughness: 0.35, transparent: true, opacity: 0.35, depthWrite: false});
+mesh(car, new THREE.BoxGeometry(DIM.len, 0.62, DIM.half * 2), paint, DIM.len / 2, 0.62, 0); mesh(car, new THREE.BoxGeometry(2.5, 0.62, DIM.half * 1.7), paint, 1.6, 1.24, 0);
+const brake = [];
+for(const [n, x, s] of [['RL', DIM.rear, -1], ['RR', DIM.rear, 1], ['FL', DIM.rear + DIM.wb, -1], ['FR', DIM.rear + DIM.wb, 1]]){
+  const hub = G3('hub' + n, car, x, DIM.tyre, s * (DIM.half - 0.14)), cyl = (g, r, w, m, z) => { const q = mesh(g, new THREE.CylinderGeometry(r, r, w, 40), m, 0, 0, z); q.rotation.x = Math.PI / 2; return q; };
+  cyl(G3('disc' + n, hub), 0.13, 0.022, wear(mat(0, {metalness: 0.7}), 0x7a5236, 0x9a9ea3, 'new' + n), 0);
+  mesh(G3('caliper' + n, hub, 0.11, 0.03, 0), new THREE.BoxGeometry(0.07, 0.12, 0.08), mat(0x6b7076));
+  const w = G3('wheel' + n, hub, 0, 0, s * 0.05); cyl(w, DIM.tyre, 0.18, mat(0x1b1c1e, {roughness: 0.95}), 0); cyl(w, 0.2, 0.19, mat(0xaeb3b9, {metalness: 0.7}), 0); brake.push(hub);
+  mv('wheel' + n, w, [0, 0, s * 0.7], [0, 0, 0], 0.97); mv('cal' + n, BAY['caliper' + n], [0.05, 0.16, s * -0.02], [0, 0, -0.6]); mv('disc' + n, BAY['disc' + n], [0, 0, s * 0.3]);
+}
+
+// ---------- jobs ----------
+// step: {t: title, html, st: {key: 0..1}, cam: [px,py,pz, tx,ty,tz] in car space, labels: [[partName, text]], hl: [partName],
+//        torque: '103 N·m', src: 'where the number is printed', tools, parts: [{num, name, qty, code, ref}], light: 1 for a work light}
+// Keys not listed in st go back to 0, so every step states the full situation. No source for a number = say so in html.
+const DEMO = [
+  {t: 'Що підготувати', html: '<p>Приклад роботи. Замініть своїми сценаріями.</p>', cam: [5.8, 1.7, 3.4, 2.4, 0.6, 0]},
+  {t: 'Підняти авто, зняти колесо', html: '<p>Послабте гайки на землі, підніміть авто, зніміть колесо.</p>', st: {lift: 1, wheelFR: 1}, cam: [4.6, 0.9, 2.6, 3.21, 0.4, 0.7], labels: [['discFR', 'Диск'], ['caliperFR', 'Супорт']], hl: ['caliperFR']},
+  {t: 'Відвести супорт, зняти диск', html: '<p>Підвісьте супорт, не навантажуйте шланг.</p>', st: {lift: 1, wheelFR: 1, calFR: 1, discFR: 1}, cam: [4.6, 0.9, 2.6, 3.21, 0.4, 0.8], labels: [['discFR', 'Старий диск']], hl: ['discFR'], light: 1},
+  {t: 'Новий диск', html: '<p>Моменти беріть лише з мануала; немає сторінки — так і напишіть.</p>', st: {lift: 1, wheelFR: 1, newFR: 1}, cam: [4.6, 0.9, 2.6, 3.21, 0.4, 0.7], labels: [['discFR', 'Новий диск']], hl: ['discFR']},
+];
+const JOBS = [{grp: 'Приклад', ic: '●', n: 'Гальмівний диск', d: 'демонстрація', steps: DEMO}];
+
+// ---------- step engine ----------
+const KEYS = [...new Set(['lift', ...MOV.map(m => m.k), ...NEWC.map(m => m[3]), ...JOBS.flatMap(j => j.steps.flatMap(s => Object.keys(s.st || {})))])];
+{ const used = new Set(['lift', ...MOV.map(m => m.k), ...NEWC.map(m => m[3])]); for(const j of JOBS) j.steps.forEach((s, i) => { for(const k of Object.keys(s.st || {})) if(!used.has(k)) console.warn(j.n, i + 1, 'unknown key', k); for(const n of [...(s.hl || []), ...(s.labels || []).map(l => l[0])]) if(!BAY[n]) console.warn(j.n, i + 1, 'unknown part', n); }); }
+const svc = {on: false, i: 0, job: null, cur: {}, tgt: {}, time: 0, camT: 1, from: null, to: null, labels: [], lit: []}; for(const k of KEYS) svc.cur[k] = svc.tgt[k] = 0;
+const HOME = {p: V3([5.8, 2.4, 6.2]), t: V3([0, 0.75, 0])};
+const BOX = new THREE.Box3(), HL = new THREE.Color(0xff7a00), tmp = new THREE.Vector3();
+const own = o => { if(o.userData.own) return; o.userData.own = []; o.traverse(q => { if(q.isMesh && !o.userData.own.includes(q.material)) o.userData.own.push(q.material); }); };
+const centre = o => { o.updateWorldMatrix(true, true); BOX.setFromObject(o); return BOX.getCenter(new THREE.Vector3()); };   // label in the middle of the part, not at its origin
+function unlight(){ for(const m of svc.lit) m.emissive.setHex(0); svc.lit = []; }
+function showStep(i){ const S = svc.job.steps, s = S[svc.i = clamp(i, 0, S.length - 1)]; for(const k of KEYS) svc.tgt[k] = (s.st && s.st[k]) || 0;
+  $('svc').innerHTML = `<div class="sv-h"><span>${svc.job.n} · крок ${svc.i + 1}/${S.length}</span><button id="svX" title="Вийти">✕</button></div><h3>${s.t}</h3>${s.html}
+    ${s.torque ? `<div class="tq">Момент: <b>${s.torque}</b>${s.src ? `<br><span class="mut">${s.src}</span>` : ''}</div>` : ''}
+    ${s.parts ? `<table>${s.parts.map(p => `<tr><td><b>${p.num}</b></td><td>${p.name}</td><td>×${p.qty}</td>${document.querySelector('nav button[data-tab="epc"]') ? `<td><a href="#" data-c="${p.code}" data-r="${p.ref}">каталог</a></td>` : ''}</tr>`).join('')}</table>` : ''}
+    ${s.tools ? `<p class="mut">Інструмент: ${s.tools}</p>` : ''}<div class="sv-n"><button id="svP" ${svc.i ? '' : 'disabled'}>◀ Назад</button><button id="svN">${svc.i < S.length - 1 ? 'Далі ▶' : 'Готово'}</button></div>`;
+  $('svX').onclick = stopJob; $('svP').onclick = () => showStep(svc.i - 1); $('svN').onclick = () => svc.i < S.length - 1 ? showStep(svc.i + 1) : stopJob();
+  $('svc').querySelectorAll('a[data-c]').forEach(a => a.onclick = ev => { ev.preventDefault(); document.querySelector('nav button[data-tab="epc"]').click(); document.querySelector('#epc iframe').src = `EPC/s/${a.dataset.c}.html#ref=${a.dataset.r}`; });
+  $('labels').innerHTML = ''; svc.labels = (s.labels || []).filter(l => BAY[l[0]]).map(([n, t]) => { const el = document.createElement('div'); el.className = 'lbl'; el.textContent = t; $('labels').append(el); return {o: BAY[n], el}; });
+  unlight(); for(const n of s.hl || []) if(BAY[n]){ own(BAY[n]); svc.lit.push(...BAY[n].userData.own); }
+  svc.from = {p: car.worldToLocal(camera.position.clone()), t: car.worldToLocal(controls.target.clone())}; svc.to = {p: V3(s.cam.slice(0, 3)), t: V3(s.cam.slice(3))}; svc.camT = 0;
+  lamp.intensity = s.light ? 1.5 : 0; }
+function startJob(j){ svc.job = j; svc.on = true; controls.autoRotate = false; controls.minDistance = 0.2; controls.maxPolarAngle = Math.PI * 0.97; $('svc').style.display = 'block'; $('v3d').classList.add('svc-on'); showStep(0); mark(); }
+function stopJob(){ svc.on = false; for(const k of KEYS) svc.tgt[k] = 0; unlight(); lamp.intensity = 0; $('svc').style.display = 'none'; $('labels').innerHTML = ''; svc.labels = []; $('v3d').classList.remove('svc-on'); home(); mark(); }
+function home(){ controls.minDistance = 3; controls.maxDistance = 16; controls.maxPolarAngle = Math.PI * 0.49; camera.position.copy(HOME.p); controls.target.copy(HOME.t); }
+function pose(){ const c = svc.cur; for(const m of MOV){ m.o.position.copy(m.p); m.o.rotation.copy(m.r); m.o.visible = true; }
+  for(const m of MOV){ const q = ease(c[m.k]); m.o.position.addScaledVector(m.shift, q); m.o.rotation.x += m.turn[0] * q; m.o.rotation.y += m.turn[1] * q; m.o.rotation.z += m.turn[2] * q; if(c[m.k] > m.hideAt) m.o.visible = false; }
+  for(const [m, a, b, k] of NEWC) m.color.copy(c[k] > 0.5 ? b : a); carRoot.position.y = 1.15 * ease(c.lift); }
+function svcTick(dt){ svc.time += dt; let moved = false; for(const k of KEYS){ const d = svc.tgt[k] - svc.cur[k]; if(d){ moved = true; svc.cur[k] += Math.sign(d) * Math.min(Math.abs(d), dt / (k === 'lift' ? 2.4 : 1.1)); } }
+  if(moved){ pose(); renderer.shadowMap.needsUpdate = true; }
+  for(const m of svc.lit) m.emissive.copy(HL).multiplyScalar(0.35 + 0.2 * Math.sin(svc.time * 4));
+  if(svc.on && svc.to && (svc.camT < 1 || moved)){ svc.camT = Math.min(1, svc.camT + dt / 1.2); const e = ease(svc.camT); camera.position.copy(car.localToWorld(tmp.lerpVectors(svc.from.p, svc.to.p, e))); controls.target.copy(car.localToWorld(tmp.lerpVectors(svc.from.t, svc.to.t, e))); }
+  if(lamp.intensity && svc.to){ lamp.position.copy(car.localToWorld(tmp.lerpVectors(svc.to.p, svc.to.t, 0.45))); }
+  const cv = renderer.domElement; for(const l of svc.labels){ const v = centre(l.o).project(camera); l.el.style.display = l.o.visible && v.z < 1 ? '' : 'none'; l.el.style.transform = `translate(${(v.x + 1) / 2 * cv.clientWidth}px,${(1 - v.y) / 2 * cv.clientHeight}px)`; } }
+
+// ---------- UI ----------
+$('tol').innerHTML = '<h3>ТО і ремонт</h3>' + JOBS.map((q, i) => `${q.grp ? `<h4>${q.grp}</h4>` : ''}<button data-i="${i}"><i>${q.ic}</i><span>${q.n}<small>${q.d} · кроків: ${q.steps.length}</small></span></button>`).join('');
+const mark = () => $('tol').querySelectorAll('button').forEach((b, i) => b.setAttribute('aria-pressed', svc.on && svc.job === JOBS[i]));
+$('tol').onclick = ev => { const b = ev.target.closest('button'); if(!b) return; const j = JOBS[+b.dataset.i], same = svc.on && svc.job === j; if(svc.on) stopJob(); if(!same) startJob(j); };
+addEventListener('v3dmode', ev => { if(!ev.detail && svc.on) stopJob(); });
+$('bRot').onclick = () => { controls.autoRotate = !controls.autoRotate; }; $('bReset').onclick = home;
+function resize(){ const c = $('v3d'); if(!c.clientWidth) return; renderer.setSize(c.clientWidth, c.clientHeight, false); camera.aspect = c.clientWidth / c.clientHeight; camera.updateProjectionMatrix(); }
+const clock = new THREE.Clock();
+function tick(){ requestAnimationFrame(tick); if(!$('v3d').classList.contains('on')){ clock.getDelta(); return; } svcTick(Math.min(clock.getDelta(), 0.1)); controls.update(); renderer.render(scene, camera); }
+addEventListener('resize', resize); resize(); home(); pose(); tick();
+
+// ---------- review tool: open ?debug, then DBG.sheet(jobIndex, firstStep, count, columns) draws all steps on one picture ----------
+// links from the diagnostics page open in the site's own tabs
+addEventListener('message', ev => { const d = ev.data, q = s => document.querySelector(s); if(ev.source !== q('#diag iframe').contentWindow || !d || !d.garage) return;
+  if(d.garage === 'to'){ const j = JOBS.find(x => x.n === d.v); if(!j) return; q('nav button[data-mode="to"]').click(); if(svc.on) stopJob(); startJob(j); return; }
+  const tab = {rm: 'rm', om: 'om', cat: 'epc'}[d.garage]; if(!tab || !q(`nav button[data-tab="${tab}"]`) || /[:]|\.\./.test(d.v)) return;
+  const f = q('#' + tab + ' iframe'); q(`nav button[data-tab="${tab}"]`).click(); f.src = 'about:blank'; setTimeout(() => { f.src = d.v; }, 60); });
+if(new URLSearchParams(location.search).has('debug')) window.DBG = {svc, BAY, JOBS, sheet(j, from = 0, n = 12, cols = 4, w = 480, h = 300){
+  let c = $('dbgC'); if(!c){ c = document.createElement('canvas'); c.id = 'dbgC'; c.style.cssText = 'position:fixed;inset:0;z-index:99;width:100vw;height:100vh;object-fit:contain;background:#222'; document.body.append(c); }
+  const q = JOBS[j], N = Math.min(n, q.steps.length - from), g = (c.width = cols * w, c.height = Math.ceil(N / cols) * h, c.getContext('2d')); if(svc.on) stopJob(); startJob(q);
+  for(let i = 0; i < N; i++){ showStep(from + i); Object.assign(svc.cur, svc.tgt); pose(); svc.camT = 0.9999; svcTick(0.01); camera.aspect = w / h; camera.updateProjectionMatrix(); camera.lookAt(controls.target); renderer.shadowMap.needsUpdate = true; renderer.render(scene, camera);
+    const x = i % cols * w, y = Math.floor(i / cols) * h; g.drawImage(renderer.domElement, 0, 0, renderer.domElement.width, renderer.domElement.height, x, y, w, h); g.fillStyle = '#c00'; g.font = '15px sans-serif'; g.fillText(`${from + i + 1} ${q.steps[from + i].t}`, x + 6, y + 18);
+    g.fillStyle = '#06f'; g.font = '12px sans-serif'; for(const l of svc.labels){ const v = centre(l.o).project(camera); g.fillText('+' + l.el.textContent, x + (v.x + 1) / 2 * w, y + (1 - v.y) / 2 * h); } }
+  resize(); return `${q.n}: ${N}`; }};
+</script>
+<script>addEventListener('error', () => { if(!window.WebGLRenderingContext) document.getElementById('err').style.display = 'flex'; });</script>
+</body>
+</html>

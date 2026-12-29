@@ -1,0 +1,18 @@
+# Whitelist: everything is private unless allowed here
+/*
+!/.gitignore
+!/README.md
+!/index.html
+!/car.json
+!/docs/
+!/docs-src/
+!/.claude/
+/.claude/*
+!/.claude/skills/
+/.claude/skills/*
+!/.claude/skills/toyota-manual-builder/
+# repair history of the owner's car
+journal.md
+own.json
+__pycache__/
+.DS_Store
