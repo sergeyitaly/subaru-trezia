@@ -26,6 +26,8 @@ python3 -m http.server 8790 --bind 127.0.0.1 -d docs    # look at every tab, sto
 4. Push, then `gh api -X POST repos/<owner>/<repo>/pages -f 'source[branch]=main' -f 'source[path]=/docs'`. Wait for `gh api repos/<owner>/<repo>/pages/builds/latest` to say `built`.
 5. Open the live address: tabs, one job, one code, console. Pages paths are case sensitive.
 
+Optional: a small icon link to the repository as the last item inside `<nav>` of `index.html` (an `<a>`, not a `button`: buttons there are tabs). On a phone the menu scrolls sideways, so check that the icon can be reached.
+
 To update: change the sources, run the same steps, commit, push. Never edit `docs/` by hand.
 
 Tell the user which tabs are absent online and why. Links to them are plain text there; part and page numbers stay.
