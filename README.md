@@ -10,6 +10,14 @@
 
 Працює в браузері комп'ютера й телефона, встановлювати нічого не треба. Для 3D потрібен інтернет.
 
+## Історія авто
+
+Я володію цією Trezia з 2018 року, перший власник був у Швейцарії. Ми з родиною дуже задоволені: авто економне й зрозуміле в експлуатації.
+
+Щоб обслуговувати його професійно, я завжди читав інструкції й замовляв запчастини відповідно до них. Для діагностики й сервісу користуюся Techstream: наприклад, прокачував ним гідравлічний вижимний підшипник під час заміни зчеплення. Із цього досвіду й виріс посібник.
+
+> **In English:** I have owned this Trezia since 2018; its first owner was in Switzerland. My family and I are very happy with it: it is economical and easy to live with. To look after it properly I have always read the instructions and ordered parts according to them. I use Techstream for diagnostics and service, for example to bleed the hydraulic clutch release bearing when replacing the clutch. This guide grew out of that experience.
+
 ## Що є на сайті
 
 - **3D**: модель авто, двері, вікна, салон.

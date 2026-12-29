@@ -1459,5 +1459,8 @@
 "Машина поїхала вдалечінь · ↺ Скинути": "The car has driven off into the distance · ↺ Reset",
 "Перемикайте вище (+)": "Shift up (+)",
 "Можна вище (+)": "You can shift up (+)",
-"Замало обертів: нижче (−)": "Engine speed too low: shift down (−)"
+"Замало обертів: нижче (−)": "Engine speed too low: shift down (−)",
+"Лампа загорілася під час роботи двигуна — це здебільшого не сам акумулятор, а відсутня зарядка. У власника цього авто заклинив підшипник помпи, і злетів ремінь.": "If the lamp comes on while the engine is running, the battery itself is usually not the problem: it is not being charged. On this owner's car the water pump bearing seized and the belt came off.",
+"З досвіду:": "From experience:",
+"З досвіду власника: підшипник помпи заклинив, ремінь злетів, і при працюючому двигуні загорілася лампа акумулятора. Загальна порада: гул помпи, люфт чи сліди антифризу біля неї — привід не відкладати заміну.": "From the owner's experience: the water pump bearing seized, the belt came off and the battery lamp came on with the engine running. General advice: a humming pump, play in it or traces of coolant around it are reasons not to put off the replacement."
 }

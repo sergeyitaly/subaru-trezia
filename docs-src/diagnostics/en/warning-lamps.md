@@ -4,7 +4,7 @@ Source: owner's manual, p. 430–441. The 3D tour "Cabin and driving → Warning
 
 | Lamp | Can I drive? | Action | Page |
 |---|---|---|---|
-| Charging | **No** | Stop. Belt, alternator | {{OM430}} |
+| Charging | **No** | Stop. The battery itself is usually not to blame: has the belt come off, has the water pump seized, then the alternator | {{OM430}} |
 | Oil pressure | **No** | Switch off. Level. Do not start until the cause is clear | {{OM430}} |
 | Temperature, red | **No** | Overheating procedure | {{OM489}} |
 | MMT, on steadily | To a workshop | MMT codes | {{OM430}} |

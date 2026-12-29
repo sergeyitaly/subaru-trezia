@@ -95,7 +95,7 @@ The site, "Service" tab. Torques without a manual page are plainly marked there.
 
 | Symptom | Check in order | Source |
 |---|---|---|
-| Battery lamp while driving | Stop. Alternator belt → connector and terminal B → fuses → charging test without and with load | {{CHG}}, p. 430 |
+| Battery lamp while driving | Stop: without the belt the water pump does not turn and the engine will overheat. Is the belt in place (on this car it came off because the water pump bearing seized) → connector and terminal B → fuses → charging test without and with load | {{CHG}}, p. 430 |
 | Battery goes flat overnight | Resting voltage → charging → current drain. The archive has no drain specification | p. 510 + practice |
 | Belt squeal | Belt 90916-02684 → tensioner → alternator pulley clutch | practice |
 | Odd behaviour after charging | Redo: "Auto" windows, clock, clear low voltage codes | practice |
