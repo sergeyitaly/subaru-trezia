@@ -33,6 +33,10 @@ for t in TABS:
     s, n = re.subn(rf'[ \t]*<button role="tab"[^>]*data-tab="{t}"[^>]*>.*?</button>\n?', '', s)
     s, m = re.subn(rf'[ \t]*<section id="{t}">.*?</section>\n?', '', s)
     assert n == m, f'tab {t}: {n} buttons, {m} sections'
+if code := C.get('goatcounter'):                  # visit counter, public copy only
+    assert re.fullmatch(r'[a-z0-9-]+', code), 'car.json goatcounter: only the code, as in https://CODE.goatcounter.com'
+    assert s.count('</head>') == 1
+    s = s.replace('</head>', f'<script data-goatcounter="https://{code}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>\n</head>')
 open(f'{OUT}/index.html', 'w', encoding='utf-8').write(s)
 if os.path.exists(f'{P}/i18n'):
     shutil.copytree(f'{P}/i18n', f'{OUT}/i18n', ignore=shutil.ignore_patterns('.*'))
@@ -72,7 +76,7 @@ for root, _, files in os.walk(OUT):
         for m in re.finditer(r'(?<![\w-])(?:src|href|data-src)="([^"$#:]+)"', text):
             if not os.path.exists(os.path.join(root, m[1])):
                 errors.append(f'{rel}: missing file {m[1]}')
-print(f'{OUT}: {size // 1024} KB, journal ' + ('included' if a.with_journal else 'left out'))
+print(f'{OUT}: {size // 1024} KB, journal ' + ('included' if a.with_journal else 'left out') + ', visit counter ' + (C.get('goatcounter') or 'off'))
 if errors:
     sys.exit('NOT ready to publish:\n' + '\n'.join(errors[:40]))
 print('ready to publish')

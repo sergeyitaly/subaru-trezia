@@ -146,12 +146,16 @@ function setLang(l){ I18N.lang = l; try{ localStorage.setItem('lang', l); }catch
   window.dispatchEvent(new CustomEvent('langchange3d')); document.querySelectorAll('#diag iframe').forEach(f => f.contentWindow && f.contentWindow.postMessage({lang: l}, '*')); }
 langBtn.onclick = () => { try{ const u = new URL(location.href); if(u.searchParams.has('lang')){ u.searchParams.delete('lang'); history.replaceState(null, '', u); } }catch(e){} setLang(I18N.lang === 'en' ? 'uk' : 'en'); };      // a ?lang= in the address must not win after a reload
 setLang(I18N.lang);
+// visit counter: only in the public copy, publish.py adds the GoatCounter script there (car.json: "goatcounter"); names of tabs and jobs only, never what was typed
+const COUNTED = !!document.querySelector('script[data-goatcounter]');
+function hit(path, title){ if(COUNTED && window.goatcounter && goatcounter.count) goatcounter.count({path, title, event: true}); }
 // tabs: load each page on first open; reload the order list every time (it changes)
 document.querySelectorAll('nav button').forEach(b => b.addEventListener('click', () => {
   document.querySelectorAll('nav button').forEach(x => x.setAttribute('aria-selected', x === b));
   if(b.dataset.tab === 'v3d'){ document.getElementById('v3d').classList.toggle('to', !!b.dataset.mode); window.dispatchEvent(new CustomEvent('v3dmode', {detail: b.dataset.mode || ''})); }
   document.querySelectorAll('main section').forEach(s => s.classList.toggle('on', s.id === b.dataset.tab));
   b.scrollIntoView({block: 'nearest', inline: 'center'});
+  hit('tab-' + (b.dataset.mode || b.dataset.tab), b.textContent.trim());
   const fr = document.querySelector('#' + b.dataset.tab + ' iframe');
   if(fr && b.dataset.src && (!fr.src || b.dataset.tab === 'list')) fr.src = b.dataset.src + (b.dataset.tab === 'diag' && I18N.lang === 'en' ? '?lang=en' : '');
   window.dispatchEvent(new Event('resize'));
@@ -2537,6 +2541,7 @@ function openCatalog(code, ref){
   document.querySelector('#epc iframe').src = 'EPC/s/' + code + '.html#ref=' + ref;
 }
 function svcStart(steps = OIL_STEPS, title = '🛢 Заміна оливи і фільтра'){
+  const jb = [SCN, TSCN].map((l, k) => [k, l.findIndex(x => x.steps === steps)]).find(x => x[1] >= 0); if(jb) hit((jb[0] ? 'tour-' : 'job-') + (jb[1] + 1), [SCN, TSCN][jb[0]][jb[1]].n);
   svc.steps = steps; svc.title = title; svc.wasCabin = 0; for(const k of KEYS) svc.cur[k] = 0;
   stopDemo(); reset(); controls.autoRotate = false;
   svc.tour = TSCN.some(q => q.steps === steps); svc.on = true; shop.visible = !svc.tour; panel.style.display = 'block'; document.getElementById('v3d').classList.add('svc-on'); playView();
@@ -2843,7 +2848,7 @@ function buyRows(){
 function buyRender(){
   buyEl.innerHTML = `<div class="bw"><h1>${tr('Запчастини для робіт')}</h1><p class="mut">${tr('Номери підібрано для одного авто: NLP121, 1ND-TV, MMT, ліве кермо, 2011 рік. Перед замовленням звірте номер за своїм VIN.')}</p><p class="mut">${tr('Кнопка відкриває пошук магазину за номером. Ціну, наявність і виробника дивіться там. Магазини українські; сайт з ними не пов\'язаний.')}</p>
     <input id="buyQ" type="search" autocomplete="off" placeholder="${tr('Номер, назва деталі або робота')}" aria-label="${tr('Номер, назва деталі або робота')}"><div id="buyL" aria-live="polite"></div>
-    <p class="mut">📘 ${tr('Повний ремонтний мануал і електросхеми Toyota надає офіційно, за підпискою:')} <a href="https://www.toyota-tech.eu/" target="_blank" rel="noopener noreferrer">toyota-tech.eu</a></p></div>`;
+    <p class="mut">📘 ${tr('Повний ремонтний мануал і електросхеми Toyota надає офіційно, за підпискою:')} <a href="https://www.toyota-tech.eu/" target="_blank" rel="noopener noreferrer">toyota-tech.eu</a></p>${COUNTED ? `<p class="mut">📊 ${tr('Сайт рахує відвідування через GoatCounter: сторінка, країна, тип браузера, звідки перейшли. Без cookie, IP-адреси не зберігаються. Коди, які ви шукаєте, не надсилаються.')}</p>` : ''}</div>`;
   const i = buyEl.querySelector('#buyQ'); i.value = buyQ; i.oninput = () => { buyQ = i.value; buyRows(); }; buyRows();
 }
 function buyOpen(num){ playSet(false); buyQ = num; buyRender(); document.querySelector('nav button[data-tab="buy"]').click(); buyEl.scrollTop = 0; }

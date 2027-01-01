@@ -1472,5 +1472,6 @@ window.I18N_EN = {
 "Номери підібрано для одного авто: NLP121, 1ND-TV, MMT, ліве кермо, 2011 рік. Перед замовленням звірте номер за своїм VIN.": "The numbers are chosen for one car: NLP121, 1ND-TV, MMT, left-hand drive, 2011. Check the number against your own VIN before ordering.",
 "Номер, назва деталі або робота": "Number, part name or job",
 "Повний ремонтний мануал і електросхеми Toyota надає офіційно, за підпискою:": "The full repair manual and wiring diagrams are available officially from Toyota, by subscription:",
-"Кнопка відкриває пошук магазину за номером. Ціну, наявність і виробника дивіться там. Магазини українські; сайт з ними не пов'язаний.": "A button opens a shop search by part number. See the price, availability and maker there. The shops are Ukrainian; this site is not connected with them."
+"Кнопка відкриває пошук магазину за номером. Ціну, наявність і виробника дивіться там. Магазини українські; сайт з ними не пов'язаний.": "A button opens a shop search by part number. See the price, availability and maker there. The shops are Ukrainian; this site is not connected with them.",
+"Сайт рахує відвідування через GoatCounter: сторінка, країна, тип браузера, звідки перейшли. Без cookie, IP-адреси не зберігаються. Коди, які ви шукаєте, не надсилаються.": "This site counts visits with GoatCounter: page, country, browser type, where you came from. No cookies, IP addresses are not stored. The codes you search for are not sent."
 };
