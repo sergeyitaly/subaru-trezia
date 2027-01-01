@@ -142,6 +142,7 @@ setLang(I18N.lang);
 // visit counter: only in the public copy, publish.py adds the GoatCounter script there (car.json: "goatcounter"); names of tabs and jobs only, never what was typed
 const COUNTED = !!document.querySelector('script[data-goatcounter]');
 function hit(path, title){ if(COUNTED && window.goatcounter && goatcounter.count) goatcounter.count({path, title, event: true}); }
+if(new URLSearchParams(location.search).get('lang') === 'en') addEventListener('load', () => hit('open-en', 'Link with ?lang=en'));      // the counter may drop the query from the page address
 // tabs: load each page on first open; reload the order list every time (it changes)
 document.querySelectorAll('nav button').forEach(b => b.addEventListener('click', () => {
   document.querySelectorAll('nav button').forEach(x => x.setAttribute('aria-selected', x === b));
